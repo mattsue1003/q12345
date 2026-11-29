@@ -979,17 +979,22 @@ body.scroll .page{border-radius:0;box-shadow:none;padding:38px max(24px,calc((10
     <div>
       <div class="card"><h3 style="margin-top:0">安裝與第一次使用</h3>
         <ol class="steps">
-          <li><b>安裝</b>。先看自己的電腦是哪一種，只做那一邊。Mac 和 Windows 的指令不一樣，貼錯不會成功。</li>
+          <li><b>安裝</b>。先看自己的電腦是哪一種，只做那一個框。Mac 和 Windows 的下載檔與指令都不一樣。</li>
         </ol>
-        <div class="tbl"><table>
-          <tr><th style="width:86px"></th><th>🍎 Mac</th><th>🪟 Windows</th></tr>
-          <tr><td><b>桌面版</b><br><span style="color:var(--muted);font-size:.9rem">用滑鼠安裝</span></td><td>下載 <b>.dmg</b> 檔，打開後把 Hermes Agent 拖進「應用程式」。<br>限 Apple 晶片（M 系列）、macOS 13 以上。</td><td>從 <b>Microsoft Store</b> 安裝，或下載 <b>.appinstaller</b> 檔後點兩下。<br>限 Windows 11 22H2 以上。</td></tr>
-          <tr><td><b>指令版</b><br><span style="color:var(--muted);font-size:.9rem">貼一行指令</span></td><td>打開「<b>終端機</b>」，貼下面 Mac 那一行。<br>Intel Mac、較舊的 macOS 用這個。</td><td>打開「<b>PowerShell</b>」，貼下面 Windows 那一行。<br>Windows 10、較舊的 Windows 11 用這個。</td></tr>
-        </table></div>
-        <div class="ctas" style="margin:10px 0 0"><a class="btn o" href="https://hermes-agent.nousresearch.com/docs/getting-started/installation" target="_blank" rel="noopener">官方安裝頁（桌面版下載在這裡）↗</a></div>
-        <p style="font-family:var(--f-display);font-weight:800;font-size:1rem;margin:14px 0 6px">🍎 Mac 指令版：貼到「終端機」</p><div class="prompt">curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash</div>
-        <p style="font-family:var(--f-display);font-weight:800;font-size:1rem;margin:14px 0 6px">🪟 Windows 指令版：貼到「PowerShell」</p><div class="prompt">iex (irm https://hermes-agent.nousresearch.com/install.ps1)</div>
-        <p style="font-size:.93rem;color:var(--muted);margin:8px 0 0">怎麼分辨：開頭是 <code>curl</code> 的是 Mac，開頭是 <code>iex</code> 的是 Windows。終端機在 Mac 的「應用程式 → 工具程式」；PowerShell 在 Windows 的開始功能表搜尋就有。裝好後，下面第 2 步起的 <code>hermes</code> 指令兩邊都一樣。</p>
+        <div style="border:2px solid var(--ink);border-radius:14px;padding:14px 16px;margin:12px 0 0;background:#fff">
+          <div style="display:inline-block;background:var(--ink);color:#fff;font-family:var(--f-display);font-weight:800;font-size:1.05rem;padding:3px 14px;border-radius:999px;margin:0 0 8px">Mac 電腦</div>
+          <p style="margin:0 0 6px"><b>方法一｜桌面版（用滑鼠安裝）</b>：到官方安裝頁下載 <b>.dmg</b> 檔，打開後把 Hermes Agent 拖進「應用程式」。限 Apple 晶片（M 系列）、macOS 13 以上。</p>
+          <p style="margin:0 0 6px"><b>方法二｜指令版</b>：打開「<b>終端機</b>」（應用程式 → 工具程式），貼上下面這一行。Intel Mac 或較舊的 macOS 只能用這個方法。</p>
+          <div class="prompt">curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash</div>
+        </div>
+        <div style="border:2px solid var(--ink);border-radius:14px;padding:14px 16px;margin:12px 0 0;background:#fff">
+          <div style="display:inline-block;background:var(--ink);color:#fff;font-family:var(--f-display);font-weight:800;font-size:1.05rem;padding:3px 14px;border-radius:999px;margin:0 0 8px;background:var(--blue)">Windows 電腦</div>
+          <p style="margin:0 0 6px"><b>方法一｜桌面版（用滑鼠安裝）</b>：從 <b>Microsoft Store</b> 安裝，或到官方安裝頁下載 <b>.appinstaller</b> 檔後點兩下。限 Windows 11 22H2 以上。</p>
+          <p style="margin:0 0 6px"><b>方法二｜指令版</b>：在開始功能表搜尋並打開「<b>PowerShell</b>」，貼上下面這一行。Windows 10 或較舊的 Windows 11 只能用這個方法。</p>
+          <div class="prompt">iex (irm https://hermes-agent.nousresearch.com/install.ps1)</div>
+        </div>
+        <div class="ctas" style="margin:12px 0 0"><a class="btn o" href="https://hermes-agent.nousresearch.com/docs/getting-started/installation" target="_blank" rel="noopener">官方安裝頁（兩種電腦的桌面版下載都在這裡）↗</a></div>
+        <p style="font-size:.93rem;color:var(--muted);margin:8px 0 0">兩個方法擇一就好。裝好後，下面第 2 步起的 <code>hermes</code> 指令兩種電腦都一樣。</p>
         <ol class="steps" start="2" style="counter-reset:s 1">
           <li><b>設定</b>：輸入 <code>hermes setup</code>，照畫面選要用哪一家的模型。畫面有「Free, start now」時可以先免費試（不一定每次都會出現）。</li>
           <li><b>開始對話</b>：輸入 <code>hermes</code>，就可以用中文交辦。出問題時輸入 <code>hermes doctor</code> 檢查。</li>
