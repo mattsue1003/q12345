@@ -375,7 +375,7 @@ body.scroll .page{border-radius:0;box-shadow:none;padding:38px max(24px,calc((10
       <a href="#r4"><span class="no" style="--c:var(--mag)">R8</span><span><strong>科室助手程式與個資</strong><small>示範：一鍵驗證、同事共用</small></span><em>11:25</em></a>
       <div class="brk" style="--c:var(--green)"><i></i>第二大腦</div>
       <a href="#b1"><span class="no" style="--c:var(--green)">B1</span><span><strong>第二大腦是什麼</strong><small>LINE 隨手記、每天怎麼用、隱私</small></span><em>11:30</em></a>
-      <a href="#b2"><span class="no" style="--c:var(--green)">B2</span><span><strong>實作：六個階段</strong><small>課堂起頭，課後完成階段 1</small></span><em></em></a>
+      <a href="#b2"><span class="no" style="--c:var(--green)">B2</span><span><strong>實作：八個階段</strong><small>課堂起頭，課後完成階段 1</small></span><em></em></a>
       <div class="brk" style="--c:var(--green)"><i></i>自動化</div>
       <a href="#gas"><span class="no" style="--c:var(--green)">A</span><span><strong>Apps Script 自動化</strong><small>每週自動寄報表、報名自動回信</small></span><em>11:50</em></a>
       <a href="#agents"><span class="no" style="--c:var(--green)">T</span><span><strong>終端機代理</strong><small>一句話做出一整個資料夾</small></span><em></em></a>
@@ -1214,10 +1214,12 @@ body.scroll .page{border-radius:0;box-shadow:none;padding:38px max(24px,calc((10
         <tr><td>每週日晚上</td><td>收到回顧信：這週在想什麼、哪些舊筆記可以拿來用（階段 4）</td></tr>
         <tr><td>要產出時</td><td>打開知識總站網頁，勾幾則筆記，選「教案初稿」或「FB 貼文」（階段 5）</td></tr>
         <tr><td>交代行程</td><td>傳 <code>明天下午三點跟王主任開會</code> 記進 Google 日曆；傳 <code>待辦：打電話給王主任</code>（階段 6）</td></tr>
+          <tr><td>直接問助理</td><td>傳 <code>一碗滷肉飯幾大卡</code> 由營養助理回答；衛教、翻譯也有各自的助理（階段 7）</td></tr>
+          <tr><td>開放給別人問</td><td>另開一個 LINE 帳號當對外助理，別人問得到答案，碰不到你的筆記（階段 8）</td></tr>
       </table></div></div>
     <div>
       <div class="card"><h3 style="margin-top:0">開始前準備</h3>
-        <ul style="margin:0;padding-left:1.2em"><li>一個個人 Google 帳號（機關帳號可能不能用 Apps Script）</li><li>LINE 帳號（手機）</li><li>電腦＋Chrome 瀏覽器</li><li>六個階段共約 110 分鐘；只做階段 1 也能用</li></ul></div>
+        <ul style="margin:0;padding-left:1.2em"><li>一個個人 Google 帳號（機關帳號可能不能用 Apps Script）</li><li>LINE 帳號（手機）</li><li>電腦＋Chrome 瀏覽器</li><li>八個階段共約 190 分鐘（階段 1 到 6 約 115 分鐘）；只做階段 1 也能用</li></ul></div>
       <div class="note red" style="margin-top:14px"><b>先講清楚隱私</b>：筆記存在你自己的 Google 試算表，但內容會送到 Gemini 整理。Gemini 免費方案的內容可能被 Google 用來改善產品，所以<b>不要記錄姓名、病歷號、電話等可以辨識個案的資料</b>，寫「78 歲女性、第 2 型糖尿病 15 年」這種去識別化的描述就好。</div>
       <div class="note teal" style="margin-top:14px"><b>和科室助手的差別</b>：科室助手放的是核定文件，答案要能驗證；第二大腦放的是你自己的想法與學習筆記，重點是存得快、找得到。</div>
       <div class="ctas" style="margin:14px 0 0"><a class="btn" href="https://mattsue1003.github.io/second-brain-guide/" target="_blank" rel="noopener">打開第二大腦實作教室 ↗</a></div>
@@ -1225,10 +1227,10 @@ body.scroll .page{border-radius:0;box-shadow:none;padding:38px max(24px,calc((10
   </div>
 </section>
 
-<section class="page" id="b2" data-g="sb" data-title="實作：六個階段" style="--c:var(--green)">
+<section class="page" id="b2" data-g="sb" data-title="實作：八個階段" style="--c:var(--green)">
   <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>第二大腦<em>19 / 22</em></div>
-  <div class="sec-head"><div class="num">B2</div><div><h2>實作 3：六個階段，做完一個就能用一個（課堂起頭，階段 1 約 40 分鐘，課後完成）</h2><p>每個階段都是在同一個 Google 試算表裡多加一個檔案，從頭到尾用同一個 LINE 官方帳號、同一個網址。步驟和程式碼都在實作教室頁面，照著勾選就好。</p></div></div>
-  <div class="grid3"><div class="card"><div class="pill o">階段 1</div><h3 style="margin:8px 0 6px">隨手記</h3><p style="margin:0 0 12px">傳給 LINE 就存好，AI 自動下標題、摘要、標籤</p><a class="btn" href="https://mattsue1003.github.io/second-brain-guide/#s1" target="_blank" rel="noopener">從這一段開始 ↗</a></div><div class="card"><div class="pill a">階段 2</div><h3 style="margin:8px 0 6px">知識總站</h3><p style="margin:0 0 12px">一個網頁搜尋全部筆記，匯入舊資料</p><a class="btn o" href="https://mattsue1003.github.io/second-brain-guide/#s2" target="_blank" rel="noopener">打開階段 2 ↗</a></div><div class="card"><div class="pill a">階段 3</div><h3 style="margin:8px 0 6px">問自己的 AI</h3><p style="margin:0 0 12px">用自己的筆記回答問題，附來源</p><a class="btn o" href="https://mattsue1003.github.io/second-brain-guide/#s3" target="_blank" rel="noopener">打開階段 3 ↗</a></div><div class="card"><div class="pill a">階段 4</div><h3 style="margin:8px 0 6px">每週回顧信</h3><p style="margin:0 0 12px">每週日自動寄出回顧與可以再用的舊筆記</p><a class="btn o" href="https://mattsue1003.github.io/second-brain-guide/#s4" target="_blank" rel="noopener">打開階段 4 ↗</a></div><div class="card"><div class="pill a">階段 5</div><h3 style="margin:8px 0 6px">變成成品</h3><p style="margin:0 0 12px">勾選筆記，產出貼文、教案、簡報初稿</p><a class="btn o" href="https://mattsue1003.github.io/second-brain-guide/#s5" target="_blank" rel="noopener">打開階段 5 ↗</a></div><div class="card"><div class="pill a">階段 6</div><h3 style="margin:8px 0 6px">AI 秘書</h3><p style="margin:0 0 12px">同一個機器人記行事曆、待辦、記帳</p><a class="btn o" href="https://mattsue1003.github.io/second-brain-guide/#s6" target="_blank" rel="noopener">打開階段 6 ↗</a></div></div>
+  <div class="sec-head"><div class="num">B2</div><div><h2>實作 3：八個階段，做完一個就能用一個（課堂起頭，階段 1 約 40 分鐘，課後完成）</h2><p>階段 1 到 7 都是在同一個 Google 試算表裡多加一個檔案，用同一個 LINE 官方帳號、同一個網址。階段 8 是開放給別人問的助理，要另外開新的試算表和新的 LINE 帳號，和你的筆記分開。步驟和程式碼都在實作教室頁面，照著勾選就好。</p></div></div>
+  <div class="grid3"><div class="card"><div class="pill o">階段 1</div><h3 style="margin:8px 0 6px">隨手記</h3><p style="margin:0 0 12px">傳給 LINE 就存好，AI 自動下標題、摘要、標籤</p><a class="btn" href="https://mattsue1003.github.io/second-brain-guide/#s1" target="_blank" rel="noopener">從這一段開始 ↗</a></div><div class="card"><div class="pill a">階段 2</div><h3 style="margin:8px 0 6px">知識總站</h3><p style="margin:0 0 12px">一個網頁搜尋全部筆記，匯入舊資料</p><a class="btn o" href="https://mattsue1003.github.io/second-brain-guide/#s2" target="_blank" rel="noopener">打開階段 2 ↗</a></div><div class="card"><div class="pill a">階段 3</div><h3 style="margin:8px 0 6px">問自己的 AI</h3><p style="margin:0 0 12px">用自己的筆記回答問題，附來源</p><a class="btn o" href="https://mattsue1003.github.io/second-brain-guide/#s3" target="_blank" rel="noopener">打開階段 3 ↗</a></div><div class="card"><div class="pill a">階段 4</div><h3 style="margin:8px 0 6px">每週回顧信</h3><p style="margin:0 0 12px">每週日自動寄出回顧與可以再用的舊筆記</p><a class="btn o" href="https://mattsue1003.github.io/second-brain-guide/#s4" target="_blank" rel="noopener">打開階段 4 ↗</a></div><div class="card"><div class="pill a">階段 5</div><h3 style="margin:8px 0 6px">變成成品</h3><p style="margin:0 0 12px">勾選筆記，產出貼文、教案、簡報初稿</p><a class="btn o" href="https://mattsue1003.github.io/second-brain-guide/#s5" target="_blank" rel="noopener">打開階段 5 ↗</a></div><div class="card"><div class="pill a">階段 6</div><h3 style="margin:8px 0 6px">AI 秘書</h3><p style="margin:0 0 12px">同一個機器人記行事曆、待辦、記帳</p><a class="btn o" href="https://mattsue1003.github.io/second-brain-guide/#s6" target="_blank" rel="noopener">打開階段 6 ↗</a></div><div class="card"><div class="pill a">階段 7</div><h3 style="margin:8px 0 6px">回覆助理</h3><p style="margin:0 0 12px">衛教、翻譯、營養助理直接回答，可以自訂</p><a class="btn o" href="https://mattsue1003.github.io/second-brain-guide/#s7" target="_blank" rel="noopener">打開階段 7 ↗</a></div><div class="card"><div class="pill a">階段 8</div><h3 style="margin:8px 0 6px">對外助理</h3><p style="margin:0 0 12px">另一個帳號和專案，開放別人問，碰不到你的筆記</p><a class="btn o" href="https://mattsue1003.github.io/second-brain-guide/#s8" target="_blank" rel="noopener">打開階段 8 ↗</a></div></div>
   <div class="grid2" style="margin-top:18px">
     <div class="card"><h3 style="margin-top:0">階段 1 會做的事</h3>
       <ol class="steps">
@@ -1358,7 +1360,7 @@ body.scroll .page{border-radius:0;box-shadow:none;padding:38px max(24px,calc((10
       <li><a href="#r4" style="--c:var(--mag)"><i>R8</i>科室助手程式與個資</a></li>
       <li class="tg" style="--c:var(--green)"><i></i>第二大腦</li>
       <li><a href="#b1" style="--c:var(--green)"><i>B1</i>第二大腦是什麼</a></li>
-      <li><a href="#b2" style="--c:var(--green)"><i>B2</i>實作：六個階段</a></li>
+      <li><a href="#b2" style="--c:var(--green)"><i>B2</i>實作：八個階段</a></li>
       <li class="tg" style="--c:var(--green)"><i></i>自動化</li>
       <li><a href="#gas" style="--c:var(--green)"><i>A</i>Apps Script 自動化</a></li>
       <li><a href="#agents" style="--c:var(--green)"><i>T</i>終端機代理</a></li>
