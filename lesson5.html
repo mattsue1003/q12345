@@ -6,7 +6,7 @@
 <title>第5堂講義｜程式開發日：網頁小程式、Skill 與 Agent 流程、調整助手與成果落地</title>
 <meta property="og:title" content="第5堂講義：調整 AI 助手 ＋ 衛教微工具與成果落地">
 <meta property="og:description" content="調整第二大腦與衛教小幫手、個資與本機 AI、四段需求描述做微工具、法規界線、QR code 部署與落地計畫。">
-<meta name="description" content="衛福部桃園醫院糖尿病中心 AI 賦能工作坊 第 5 堂講義（11/30）：調整 LINE 助手（記血壓與飲食、網頁與 PDF 重點整理、衛教小幫手回覆規則）、個案資料去識別化與本機 AI、衛教微工具四段需求描述與修改指令、法規界線與免責標示、QR code 與平板部署、落地計畫與成果發表。">
+<meta name="description" content="衛福部桃園醫院糖尿病中心 AI 賦能工作坊 第 5 堂講義（11/30）程式開發日：用 AI 做網頁小程式、Chrome 擴充功能與桌面程式，學會安裝與撰寫 Skill，調整第 4 堂的 LINE 助手，並寫好落地計畫。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -393,7 +393,7 @@ body.scroll .page{border-radius:0;box-shadow:none;padding:38px max(24px,calc((10
     <div class="tbl"><table>
       <tr><th style="width:72px">時間</th><th>內容</th><th style="width:110px">頁</th></tr>
       <tr><td>10:00</td><td><b>破冰</b>：回答牆三題、傳炸彈一輪。兩個都是用 AI 做出來的網頁小程式</td><td><a href="#ice">冰</a></td></tr>
-      <tr><td>10:10</td><td><b>一、網頁小程式（示範）</b>：三個範例、四段需求描述；寫程式用哪個 AI；拿講師的模板（學習單生成器、猜歌、戳戳樂）改成自己的；Chrome 擴充功能（YouTube 雙語字幕與截圖）；桌面程式（VoiceTyper 語音輸入）；轉檔網頁（PDF、圖片轉 Word／PPT）與圖片編輯器（去背），都是先操作再製作；空氣豎琴（手勢抓節點，分四步做）</td><td><a href="#tool">T1</a>、<a href="#pick">選</a>、<a href="#tpl">模</a>、<a href="#chrome">C1</a>、<a href="#voicetyper">C2</a>、<a href="#convert">C3</a>、<a href="#imgedit">C4</a>、<a href="#airharp">C5</a></td></tr>
+      <tr><td>10:10</td><td><b>一、網頁小程式（示範，講師挑兩三個帶，其餘課後自己玩）</b>：三個範例、四段需求描述；寫程式用哪個 AI；拿講師的模板（學習單生成器、猜歌、戳戳樂）改成自己的；Chrome 擴充功能（YouTube 雙語字幕與截圖）；桌面程式（VoiceTyper 語音輸入）；轉檔網頁（PDF、圖片轉 Word／PPT）與圖片編輯器（去背），都是先操作再製作；空氣豎琴（手勢抓節點，分四步做）</td><td><a href="#tool">T1</a>、<a href="#pick">選</a>、<a href="#tpl">模</a>、<a href="#chrome">C1</a>、<a href="#voicetyper">C2</a>、<a href="#convert">C3</a>、<a href="#imgedit">C4</a>、<a href="#airharp">C5</a></td></tr>
       <tr><td>10:25</td><td><b>實作 1｜做一個自己的網頁小程式（25 分）</b>：用回答牆第 3 題的答案當題目，點子庫或模板擇一</td><td><a href="#tool">T1</a>、<a href="#tpl">模</a></td></tr>
       <tr><td>10:50</td><td><b>修改、界線與部署</b>：修改指令、免責標示、QR code；個資不進程式</td><td><a href="#fix">T2</a>、<a href="#law">T3</a>、<a href="#ship">T4</a>、<a href="#deid">P1</a></td></tr>
       <tr><td>11:00</td><td>休息 10 分鐘</td><td></td></tr>
@@ -411,6 +411,19 @@ body.scroll .page{border-radius:0;box-shadow:none;padding:38px max(24px,calc((10
       <div class="note red"><b>全程不放真實病人資料</b>：練習句都是虛構的。血壓、飲食紀錄請記自己的，或用編出來的數字。</div>
     </div>
   </div>
+
+  <div class="card" style="margin-top:18px"><h3 style="margin-top:0">今天的程式範例總覽：都可以先打開玩，再照那一頁的做法自己做</h3>
+    <div class="tbl"><table>
+      <tr><th style="width:150px">種類</th><th>範例</th><th style="width:90px">教學頁</th></tr>
+      <tr><td>單頁網頁</td><td><a href="tools/wall.html" target="_blank" rel="noopener">回答牆 ↗</a>、<a href="tools/bomb.html" target="_blank" rel="noopener">傳炸彈 ↗</a>、<a href="tools/hypo-card.html" target="_blank" rel="noopener">低血糖處理卡 ↗</a>、<a href="tools/foot-check.html" target="_blank" rel="noopener">足部檢查 ↗</a>、<a href="tools/glucose-log.html" target="_blank" rel="noopener">血糖紀錄 ↗</a></td><td><a href="#ice">冰</a>、<a href="#tool">T1</a></td></tr>
+      <tr><td>拿模板改</td><td>學習單生成器、猜歌遊戲、戳戳樂</td><td><a href="#tpl">模</a></td></tr>
+      <tr><td>處理檔案與圖片</td><td><a href="https://mattsue1003.github.io/pdf-convert/" target="_blank" rel="noopener">PDF、圖片轉 Word／PPT ↗</a>、<a href="https://mattsue1003.github.io/image-editor/" target="_blank" rel="noopener">圖片編輯器（去背）↗</a></td><td><a href="#convert">C3</a>、<a href="#imgedit">C4</a></td></tr>
+      <tr><td>用到鏡頭</td><td><a href="https://mattsue1003.github.io/air-harp/" target="_blank" rel="noopener">空氣豎琴（手勢抓節點）↗</a></td><td><a href="#airharp">C5</a></td></tr>
+      <tr><td>裝在 Chrome 或電腦上</td><td>YouTube 雙語字幕＋截圖（擴充功能）、VoiceTyper 語音輸入（桌面程式）</td><td><a href="#chrome">C1</a>、<a href="#voicetyper">C2</a></td></tr>
+      <tr><td>比較大的作品</td><td><a href="https://mattsue1003.github.io/nutrition-log/" target="_blank" rel="noopener">食刻記 ↗</a>、<a href="https://mattsue1003.github.io/genogram-ecomap/" target="_blank" rel="noopener">家系圖工具 ↗</a>、<a href="https://mattsue1003.github.io/classroom-screen/" target="_blank" rel="noopener">教室螢幕 ↗</a>、<a href="https://mattsue1003.github.io/taigi-proverb-lessons/" target="_blank" rel="noopener">台語俗諺教案庫 ↗</a></td><td><a href="#vid2app">S3</a>、<a href="#tool">T1</a>、<a href="#voice">S4</a></td></tr>
+      <tr><td>Skill</td><td>第二大腦收納、文獻萃取（都可下載）</td><td><a href="#skill">S1</a>、<a href="#lit">L1</a></td></tr>
+    </table></div>
+    <p style="font-size:.93rem;color:var(--muted);margin:8px 0 0">不知道從哪一個開始：第一次做，選「單頁網頁」或「拿模板改」；已經做過的，挑一個你工作上真的會用到的。</p></div>
 </section>
 
 <section class="page" id="tool" data-g="tool" data-title="微工具：三個範例與四段需求" style="--c:var(--green)">
@@ -1562,7 +1575,7 @@ description: 把使用者給的檔案、圖片、文字或網址收進「第二�
 筆記：今天團體衛教大家對食物模型反應很好</div>
       <p style="font-size:.93rem;color:var(--muted);margin:6px 0 0">最後兩句確認原本的記帳和筆記沒有被改壞：「午餐 120」應該還是記帳。打開試算表，應該多出「血壓」或「飲食」工作表。</p></div>
   </div>
-  <div class="note red" style="margin-top:18px"><b>界線</b>：熱量與營養素是 AI 的估算，同一餐每次估的可能不同，只適合自己記錄趨勢，不能當成營養師的計算。這是你個人的紀錄工具，不要拿來記病人的資料；要給病人用的是後面 <a href="#tool">T1 的微工具</a>，而且要先過 <a href="#law">T3 的法規界線</a>。</div>
+  <div class="note red" style="margin-top:18px"><b>界線</b>：熱量與營養素是 AI 的估算，同一餐每次估的可能不同，只適合自己記錄趨勢，不能當成營養師的計算。這是你個人的紀錄工具，不要拿來記病人的資料；要給病人用的是 <a href="#tool">T1 的微工具</a>，而且要先過 <a href="#law">T3 的法規界線</a>。</div>
   <div class="card" style="margin-top:18px"><h3 style="margin-top:0">實際畫面：把提示語和程式貼給 Gemini（2026/11/23 實測，使用臨時對話）</h3><div class="shots"><figure class="shot"><a href="img/l5-rec-1-paste.jpg" target="_blank" rel="noopener"><img src="img/l5-rec-1-paste.jpg" alt="輸入框裡先貼提示語，再把剛才複製的「秘書.gs」貼在後面。圖上看到的是程式碼的最" loading="lazy"></a><figcaption><b class="n">1</b>輸入框裡先貼提示語，再把剛才複製的「秘書.gs」貼在後面。圖上看到的是程式碼的最後幾行；程式很長是正常的，按右下角的箭頭送出。</figcaption></figure><figure class="shot"><a href="img/l5-rec-2-answer.jpg" target="_blank" rel="noopener"><img src="img/l5-rec-2-answer.jpg" alt="送出後，上面是你貼的提示語，下面 Gemini 開始回覆「以下是為你加上記血壓功" loading="lazy"></a><figcaption><b class="n">2</b>送出後，上面是你貼的提示語，下面 Gemini 開始回覆「以下是為你加上記血壓功能的完整秘書.gs 程式碼」。往下捲就是整份程式碼，用程式碼區塊的複製鈕複製。</figcaption></figure><figure class="shot"><a href="img/l5-rec-3-changes.jpg" target="_blank" rel="noopener"><img src="img/l5-rec-3-changes.jpg" alt="捲到回覆最後，會列出改了哪幾處。圖上是清單的最後兩項（listBP 函式、ask" loading="lazy"></a><figcaption><b class="n">3</b>捲到回覆最後，會列出改了哪幾處。圖上是清單的最後兩項（listBP 函式、askPlan 提示詞）；往上捲還有 TABS 與 secretaryText，四個地方都要出現。</figcaption></figure></div><p style="font-size:.93rem;color:var(--muted);margin:8px 0 0">這次實測的結果：回來的是完整程式碼，沒有用「其餘不變」省略；四處修改都有；原本的記帳、待辦、行事曆函式都還在；程式語法檢查通過。沒有驗證的部分：這份程式沒有實際部署到 LINE 上跑過，AI 每次產生的內容也不會完全一樣，所以貼回去之後一定要用上面的測試句跑一遍。</p></div>
 </section>
 
@@ -1804,7 +1817,7 @@ description: 把使用者給的檔案、圖片、文字或網址收進「第二�
 
 <section class="page" id="hermes" data-g="her" data-title="Hermes Agent：自己電腦上的 AI 代理" style="--c:var(--amber)">
   <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>延伸（課後）<em>30 / 33</em></div>
-  <div class="sec-head"><div class="num dk">H1</div><div><h2>Hermes Agent：裝在自己電腦上、會記住你、會自己排程的 AI 代理</h2><p>進階選修，課堂由講師示範。Hermes Agent（常簡稱 Hermes AI）是 Nous Research 做的開放原始碼 AI 代理，MIT 授權。它在你的電腦上執行，可以操作檔案、記住你的偏好、把做過的事存成技能，也能接上 LINE 等通訊軟體和排定每天自動做的事。</p></div></div>
+  <div class="sec-head"><div class="num dk">H1</div><div><h2>Hermes Agent：裝在自己電腦上的開源 AI 代理。和桌面版 Claude、ChatGPT 差在哪？</h2><p>進階選修，課堂由講師示範。Hermes Agent（常簡稱 Hermes AI）是 Nous Research 做的開放原始碼 AI 代理，MIT 授權。它在你的電腦上執行，可以操作檔案、記住你的偏好、把做過的事存成技能，也能接上 LINE 等通訊軟體和排定每天自動做的事。</p></div></div>
   <div class="grid2">
     <div>
       <div class="tbl"><table>
@@ -1856,6 +1869,24 @@ description: 把使用者給的檔案、圖片、文字或網址收進「第二�
     <div class="note red"><b>安全界線</b>：它能在你的電腦上執行指令、讀寫檔案，預設沒有隔離。低風險的指令會自動執行，它不確定的才會問你，請看清楚再同意，不要開啟略過確認的模式。安裝時預設會一併裝上瀏覽器與操作電腦的元件。只在練習資料夾裡用；院內電腦要先經資訊室同意才能安裝；不要讓它碰到放病人資料的資料夾。除非接的是本機模型，你交辦的內容會送到你選的模型廠商。</div>
     <div class="note teal"><b>和課程其他工具怎麼分</b>：知識庫助手負責「照科室文件回答」；第二大腦是功能固定的個人筆記機器人；微工具是給病人用的單頁網頁；Hermes Agent 是通用的代理，適合自己的行政與整理工作。先把前三樣用熟，再考慮它。<br><br>這一頁的指令與功能依官方文件整理（2026 年 11 月），講師沒有在課程電腦上逐項實測，版本更新後以官方文件為準。</div>
   </div>
+
+  <div class="card" style="margin-top:18px"><h3 style="margin-top:0">Hermes 和桌面版 Claude、ChatGPT 差在哪裡？需要另外安裝嗎？</h3>
+    <div class="tbl"><table>
+      <tr><th style="width:120px"></th><th>桌面版 Claude（Cowork）</th><th>桌面版 ChatGPT（Codex）</th><th>Hermes Agent</th></tr>
+      <tr><td><b>誰做的</b></td><td>Anthropic 官方 App</td><td>OpenAI 官方 App</td><td>開放原始碼，自己安裝和維護</td></tr>
+      <tr><td><b>安裝</b></td><td>下載、登入就能用</td><td>下載、登入就能用</td><td>要設定模型、金鑰，接通訊軟體還要另外設定</td></tr>
+      <tr><td><b>用哪個模型</b></td><td>Claude</td><td>OpenAI 的模型</td><td>自己選，可以換不同家，也能接本機模型</td></tr>
+      <tr><td><b>費用</b></td><td>包含在訂閱方案裡</td><td>包含在訂閱方案裡</td><td>程式免費；模型另外付費（用 API 按量計費），接本機模型則不用</td></tr>
+      <tr><td><b>從手機交辦</b></td><td>可以，用手機的 Claude App 交辦和查看</td><td>可以，用手機的 ChatGPT App 連到開著桌面版的電腦</td><td>可以，用你接上的通訊軟體傳訊息</td></tr>
+      <tr><td><b>定時自動做</b></td><td>可以，排程在雲端執行，電腦關著也會跑</td><td>有排程功能，細節以官方說明為準</td><td>可以，但自己的電腦和 gateway 要一直開著</td></tr>
+      <tr><td><b>在哪裡執行</b></td><td>官方的雲端與你授權的資料夾、連接器</td><td>你連線的那台電腦或雲端環境</td><td>你自己的電腦，預設沒有隔離</td></tr>
+      <tr><td><b>出問題找誰</b></td><td>官方說明與客服</td><td>官方說明與客服</td><td>自己查文件和社群</td></tr>
+    </table></div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="note teal"><b>多數人不需要安裝 Hermes</b>：你已經有 Claude 或 ChatGPT 的訂閱，桌面版就能做到「交辦工作、從手機遙控、定時執行、安裝 Skill」。今天課程的所有內容，都不需要 Hermes。</div>
+      <div class="note"><b>什麼情況才值得裝</b>：① 想把所有資料和運算都留在自己的電腦，接本機模型。② 想用 LINE、Telegram 這類通訊軟體當入口，而且自己決定規則。③ 不想被單一廠商的方案綁住，想自由換模型。④ 喜歡自己動手改。代價是要自己安裝、更新、顧安全；它能在你的電腦上執行指令，設定錯了風險也是自己承擔。</div>
+    </div>
+    <p style="font-size:.93rem;color:var(--muted);margin:10px 0 0">Claude 與 ChatGPT 的手機交辦和排程依官方說明整理（2026/11/30 查證），功能和方案會調整；講師沒有逐項實測。</p></div>
 </section>
 
 <section class="page" id="rank" data-g="mdl" data-title="模型排名怎麼看" style="--c:var(--amber)">
@@ -1995,16 +2026,18 @@ description: 把使用者給的檔案、圖片、文字或網址收進「第二�
     <tr><td>第 2 堂</td><td>個案照護數據整理、品質指標與報表自動化</td><td>數據清洗與驗算方法、品質指標報表模板、個案回饋單</td><td><a href="lesson2.html">打開</a></td></tr>
     <tr><td>第 3 堂</td><td>多媒體衛教微劇本、圖卡、短影音與簡報</td><td>微劇本、衛教圖卡、短影音、網頁簡報與 GitHub Pages</td><td><a href="lesson3.html">打開</a></td></tr>
     <tr><td>第 4 堂</td><td>糖尿病專科 AI 助手與指引知識庫（RAG）</td><td>知識庫助手與 15 題驗證、第二大腦、檔案 × AI</td><td><a href="lesson4.html">打開</a></td></tr>
-    <tr><td>第 5 堂</td><td>AI 衛教與行政微工具開發與成果落地</td><td>調整過的助手、單頁衛教工具、落地計畫</td><td><a href="#top">本頁</a></td></tr>
+    <tr><td>第 5 堂</td><td>程式開發日：網頁小程式、Skill 與 Agent 流程、成果落地</td><td>自己做的網頁小程式、裝好的 Skill、落地計畫</td><td><a href="#top">本頁</a></td></tr>
   </table></div>
   <div class="card check" id="checklist" style="margin-top:18px">
     <div class="progress"><i id="bar"></i></div>
     <div class="pill o" style="margin:6px 0">課後一個月內</div>
-    <label><input type="checkbox" data-k="a"><span>把今天的微工具給主管與審核者看過，補上衛教單位、電話、版本與檢視日期</span></label>
+    <label><input type="checkbox" data-k="a"><span>把今天做的網頁小程式給主管與審核者看過，補上衛教單位、電話、版本與檢視日期</span></label>
     <label><input type="checkbox" data-k="b"><span>找 3 位病人或 2 位同事試用，記下他們卡住的地方，改一版</span></label>
     <label><input type="checkbox" data-k="c"><span>把落地計畫貼到科內文件，寫上下次檢視的日期</span></label>
     <label><input type="checkbox" data-k="d"><span>衛教小幫手的回覆規則用 A4 的六句再測一次，沒過的改到過</span></label>
     <label><input type="checkbox" data-k="e"><span>知識庫助手換進 3–5 份科室核定文件，題庫重跑一次（第 4 堂 R4）</span></label>
+    <label><input type="checkbox" data-k="g"><span>裝一個 Skill 並實際用一次（S1 第二大腦收納，或從 Skills 圖書館挑一個）</span></label>
+    <label><input type="checkbox" data-k="h"><span>把一段常常重複貼的提示語，請 AI 起草成自己的 SKILL.md</span></label>
     <label><input type="checkbox" data-k="f"><span>（選做）在自己的電腦裝本機 AI，用虛構個案試一次摘要</span></label>
   </div>
   <div class="card fb" style="margin-top:18px"><div class="fb-in"><div class="fb-ico">→</div><div style="flex:1 1 300px"><b style="font-size:1.15rem">課程結束，工具才開始用</b><br>遇到問題、做出新工具、發現講義哪裡過時，都歡迎貼到 LINE 學員社群，或按右下角的「回報問題」。</div></div></div>
