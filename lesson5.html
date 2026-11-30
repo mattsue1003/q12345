@@ -871,10 +871,33 @@ description: 把使用者給的檔案、圖片、文字或網址收進「第二�
 
 <section class="page" id="vid2app" data-g="adj" data-title="從一支影片到一個 App" style="--c:var(--mag)">
   <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>Skill 與 Agent 流程<em>12 / 28</em></div>
-  <div class="sec-head"><div class="num">S3</div><div><h2>從一支影片到一個 App：把連結丟給 AI Agent，請它找出 Skill、安裝、再拿來用</h2><p>滑到一支影片說「這個 Skill 很厲害」，不用自己慢慢找。把影片連結交給 AI Agent，請它查出背後是哪個 Skill 或程式、評估能不能裝、裝起來，再用它完成一件事。今天的示範是用這個流程做出一個 App。</p></div></div>
+  <div class="sec-head"><div class="num">S3</div><div><h2>看到好奇的影片，把連結丟給 AI：它是怎麼做的、背後用了什麼、我要怎麼做一個</h2><p>滑到一支影片，裡面有厲害的網頁、遊戲、程式、Skill，或是影片本身拍得很特別。不用留言等對方私訊連結，也不用自己慢慢找。把影片連結交給 AI，請它查出背後是什麼、評估能不能用、裝起來或教你做。今天的示範是用這個流程做出一個 App。</p></div></div>
   <div class="grid2">
+    <div><h3 style="margin-top:0">任何影片都能用的第一句（先查清楚，不動手）</h3><div class="prompt">我看到一支影片，連結在下面。我很好奇它是怎麼做的。請先不要安裝或製作任何東西，幫我查清楚：
+
+1. 影片裡展示的是什麼？請分類：網頁、遊戲、電腦或手機程式、AI 的 skill 或外掛、還是一種影片製作手法。
+2. 背後用了什麼工具或技術？有原始來源嗎（官方網站、GitHub 儲存庫、商店頁面）？請附網址。查不到就說查不到，不要猜。
+3. 我要做一個類似的，有哪幾條路？各需要什麼工具、要不要錢、大概多難。
+4. 如果是要安裝的東西，先幫我評估：作者、授權、最近更新、要哪些權限、有沒有程式會連外網。
+5. 你讀不到影片內容的話，直接告訴我，並說你需要我提供什麼（說明文字、截圖、影片裡出現的名稱）。
+
+影片連結：（貼在這裡）
+我想知道的重點：（例如：這個遊戲網頁怎麼做／這個 skill 怎麼裝／這種影片怎麼剪）</div></div>
     <div>
-      <div class="card"><h3 style="margin-top:0">四個步驟</h3>
+      <div class="tbl"><table>
+        <tr><th style="width:120px">影片裡是</th><th>接著請 AI 做什麼</th></tr>
+        <tr><td>網頁、小遊戲</td><td>「用四段需求幫我做一個類似的單頁網頁，主題換成……」做法見 <a href="#tool">T1</a>。</td></tr>
+        <tr><td>Skill、外掛</td><td>「只從原始來源安裝，指令先給我看」，再用它做一件事。見下面的 ②、③ 和 <a href="#sklib">S2</a>。</td></tr>
+        <tr><td>程式、App</td><td>「它是哪幾樣東西接起來的？我要準備什麼？」再決定自己做還是直接用。</td></tr>
+        <tr><td>影片製作手法</td><td>「列出這支影片的做法：畫面怎麼來、字幕和配音用什麼做、用哪個剪輯工具，給我一步一步的流程。」</td></tr>
+      </table></div>
+      <div class="note teal" style="margin-top:14px"><b>不用留言等連結</b>：很多影片寫「留言某某字，連結私訊給你」。多數時候把影片連結丟給 AI，它就能從說明文字和公開資料找到原始來源。找到之後一樣要先評估再用。</div>
+      <div class="note" style="margin-top:14px"><b>AI 讀不到影片時</b>：有些平台會擋住 AI 讀取（2026/11/30 實測，同一個工具讀得到某個平台短影片的說明文字，另一個平台的影片連結讀不到）。這時把影片下方的說明文字複製貼上，或截幾張圖給它，效果一樣。AI 讀的是文字和畫面截圖，通常不會真的「看完整支影片」。</div>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:18px">
+    <div>
+      <div class="card"><h3 style="margin-top:0">如果影片介紹的是 Skill 或要安裝的程式：四個步驟</h3>
         <ol class="steps">
           <li><b>丟連結、先查清楚</b>：貼影片連結，請 Agent 找出它推薦的東西和原始來源。這一步不安裝。</li>
           <li><b>評估</b>：看作者、授權、星數、有沒有程式會連外網。影片講得很神的，常常和實際有落差。</li>
@@ -915,7 +938,7 @@ description: 把使用者給的檔案、圖片、文字或網址收進「第二�
     <div>
       <div class="note red"><b>三條界線</b>：① <b>安裝等於信任</b>。Skill 可以帶程式，裝了就是允許 AI 在你的電腦上執行。找不到原始來源、作者不明、要你關掉安全確認的，都不要裝。院內電腦要先經資訊室同意。② <b>參考功能，不抄作品</b>。可以學別人的功能和流程，程式碼要重新寫；名稱、商標、圖片、圖示、文案都不能照搬，要做成自己的版本。③ <b>給病人用之前</b>：營養數值、衛教內容要用可靠來源核對，經科室主管與院內規範同意，並標示不能取代醫療人員的建議。</div>
       <div class="note teal" style="margin-top:14px"><b>同一招可以用在別的地方</b>：影片介紹的不一定是 Skill，也可能是一個程式、一個外掛或一個網站。提示語 ① 都適用，重點是先請 Agent 找到原始來源、說清楚實際能做什麼，再決定要不要用。想找經過整理的清單，看 <a href="https://mattsue1003.github.io/skills-library/" target="_blank" rel="noopener">Skills 圖書館 ↗</a>。</div>
-      <p style="font-size:.93rem;color:var(--muted);margin:12px 0 0">三段提示語是依這個流程整理的教學範例，沒有逐一在各個 Agent 上實測；不同 Agent 能不能讀到影片說明文字也不一樣，讀不到時把影片的說明文字直接貼給它。</p>
+      <p style="font-size:.93rem;color:var(--muted);margin:12px 0 0">這一頁的提示語是依這個流程整理的教學範例，沒有逐一在各個 Agent 上實測；不同 Agent 能不能讀到影片說明文字也不一樣，讀不到時把影片的說明文字直接貼給它。</p>
     </div>
   </div>
 </section>
@@ -1697,7 +1720,7 @@ description: 把使用者給的檔案、圖片、文字或網址收進「第二�
       <li class="tg" style="--c:var(--mag)"><i></i>二、Skill 與 Agent 流程</li>
       <li><a href="#skill" style="--c:var(--mag)"><i>S1</i>做一個 Skill：第二大腦收納</a></li>
       <li><a href="#sklib" style="--c:var(--mag)"><i>S2</i>Skills 圖書館與外掛</a></li>
-      <li><a href="#vid2app" style="--c:var(--mag)"><i>S3</i>從一支影片到一個 App</a></li>
+      <li><a href="#vid2app" style="--c:var(--mag)"><i>S3</i>看到好奇的影片，丟連結給 AI</a></li>
       <li><a href="#voice" style="--c:var(--mag)"><i>S4</i>有聲教材：資料庫、語音合成與克隆</a></li>
       <li><a href="#lit" style="--c:var(--mag)"><i>L1</i>文獻 Skill：找高品質論文與整理</a></li>
       <li><a href="#lit2" style="--c:var(--mag)"><i>L2</i>單篇分析與圖表判讀（課後）</a></li>
