@@ -99,13 +99,14 @@ body.shake #app{animation:shake .6s}
  </main>
  <footer>
   <div class="set"><b>爆炸時間</b><div class="seg" id="sTime"><button data-v="8,18">短 8–18 秒</button><button class="on" data-v="10,30">中 10–30 秒</button><button data-v="20,50">長 20–50 秒</button><button data-v="custom">自訂</button></div><span id="custom"><input id="cMin" type="number" inputmode="numeric" min="1" max="600" value="15" aria-label="最短秒數">到<input id="cMax" type="number" inputmode="numeric" min="2" max="600" value="45" aria-label="最長秒數">秒</span></div>
-  <div class="set"><b>題目</b><div class="seg" id="sCat"><button class="on" data-v="cls">AI 課堂</button><button data-v="all">綜合</button><button data-v="life">生活</button><button data-v="old">懷舊</button></div></div>
+  <div class="set"><b>題目</b><div class="seg" id="sCat"><button class="on" data-v="fun">趣味</button><button data-v="all">綜合</button><button data-v="life">生活</button><button data-v="old">懷舊</button><button data-v="cls">AI 課堂</button></div></div>
  </footer>
 </div>
 <div id="boom"><h2>BOOM!</h2><div id="task"></div><div class="row"><button class="btn" id="again">下一回合</button><button class="btn alt" id="newtask">換一張任務卡</button></div></div>
 <script>
 const YT_ID='XAYhNHhxN0A';
-const Q={life:['一種水果','一種蔬菜','一種交通工具','廚房裡的東西','一種顏色','一種動物','便利商店買得到的東西','一種運動','一個台灣縣市','早餐會吃的東西','一種飲料','浴室裡的東西','一種職業','菜市場賣的東西','一種花','身體的一個部位'],
+const Q={fun:['一個縣市的名產','一種夜市小吃','一種手搖飲料','珍珠奶茶可以加的料','便利商店買得到的飲料','火鍋裡會放的料','早餐店菜單上的東西','一種台灣水果','一個台灣觀光景點','一個捷運站或火車站的站名','一位卡通或動畫人物','一種麵包店賣的麵包','一句過年會說的吉祥話','一個有數字的成語','一個有動物的成語','一種滷味攤會點的東西','一種冰品或甜點','一座台灣的山或一條溪','一個台灣的節慶活動','辦公桌上會有的東西','出國會帶的東西','一種球類運動','一個便當的配菜','一種顏色的食物（先說顏色再說食物）'],
+ life:['一種水果','一種蔬菜','一種交通工具','廚房裡的東西','一種顏色','一種動物','便利商店買得到的東西','一種運動','一個台灣縣市','早餐會吃的東西','一種飲料','浴室裡的東西','一種職業','菜市場賣的東西','一種花','身體的一個部位'],
  old:['一首老歌','一位老歌星','小時候的零食','小時候玩的遊戲','一道年菜','一個節日','一部老電影或連續劇','柑仔店賣的東西','一種傳統小吃','夜市裡的攤位','拜拜會準備的東西','阿嬤家會有的東西'],
  cls:['一個你用過的 AI 工具','AI 幫你做過的一件事','一件你想交給 AI 的工作','一種不能貼給 AI 的資料','一個你想做的小程式','Excel 或 Word 裡的一個功能','手機裡最常用的一個 App','衛教會用到的一樣東西','工作上最花時間的一件事','前四堂課學過的一樣東西','一種檔案格式（例如 PDF）','一個你問過 AI 的問題']};
 const TASKS=['唱一句你最喜歡的歌','學一種動物叫三聲','原地超慢跑 10 秒','跟左右兩邊的人擊掌','用台語說「我愛你」','做出最誇張的笑臉 3 秒','說一件今天開心的事','帶大家做一個伸展動作','從 20 倒數到 1','稱讚右邊的人一句話','說出一個你用過的 AI 工具','雙手比 1 和 5，再左右互換 5 次'];
