@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>回答牆</title>
+<style>
+:root{--ink:#1a1814;--muted:#6b665c;--bg:#faf7f1;--card:#fff;--line:#e5e0d6;--blue:#2f6fdd;--green:#2f9e58;--red:#d64545;--amber:#f2a93b;
+ --n1:#fff3c4;--n2:#d9f0ff;--n3:#e2f6d9;--n4:#ffe0e6;--n5:#ece4ff;--n6:#ffe8cf}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:17px;line-height:1.6}
+button{font:inherit;cursor:pointer}
+.btn{border:2px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:8px 18px;font-weight:700;min-height:44px}
+.btn.o{background:#fff;color:var(--ink)}
+.btn.sm{padding:4px 14px;min-height:38px;font-size:.92rem}
+.btn:focus-visible,.tab:focus-visible,.note:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* ── 主持人畫面 ── */
+#host{display:flex;flex-direction:column;height:100%}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-bottom:2px solid var(--ink);background:#fff}
+.top h1{font-size:1.25rem;margin:0 6px 0 0}
+.pill{border:1.5px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.9rem;background:#fff;white-space:nowrap}
+.pill.ok{border-color:var(--green);color:var(--green)} .pill.bad{border-color:var(--red);color:var(--red)}
+.sp{flex:1}
+.body{flex:1;display:flex;min-height:0}
+.side{width:300px;flex:none;border-right:2px solid var(--ink);background:#fff;padding:16px;overflow:auto;text-align:center}
+.side h2{font-size:1.1rem;margin:0 0 8px}
+#qr{display:inline-block;padding:10px;background:#fff;border:2px solid var(--ink);border-radius:14px;cursor:zoom-in}
+#qr img,#qr canvas{display:block;width:230px;height:230px}
+.pin{font-size:2rem;font-weight:800;letter-spacing:.12em;margin:8px 0 2px}
+.url{font-size:.82rem;color:var(--muted);word-break:break-all}
+.side p{font-size:.9rem;color:var(--muted);margin:10px 0 0;text-align:left}
+.wallWrap{flex:1;display:flex;flex-direction:column;min-width:0}
+.tabs{display:flex;gap:8px;padding:12px 16px 0;flex-wrap:wrap}
+.tab{border:2px solid var(--ink);background:#fff;border-radius:12px 12px 0 0;border-bottom:none;padding:8px 14px;font-weight:700;max-width:100%;text-align:left}
+.tab.on{background:var(--ink);color:#fff}
+.qtitle{padding:12px 18px;background:var(--ink);color:#fff;font-size:1.5rem;font-weight:800;line-height:1.35}
+#wall{flex:1;overflow:auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;align-content:start}
+.note{border:2px solid var(--ink);border-radius:14px;padding:12px 14px;text-align:left;font:inherit;color:inherit;cursor:zoom-in;box-shadow:3px 3px 0 var(--ink);animation:pop .35s ease-out;min-height:96px;display:flex;flex-direction:column;gap:6px;word-break:break-word}
+.note:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.note .who{font-size:.85rem;font-weight:700;color:var(--muted)}
+.note .txt{font-size:1.15rem;font-weight:600;white-space:pre-wrap}
+.note .q{font-size:.8rem;color:var(--muted);margin-top:4px}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.note{animation:none}}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 10px;font-size:1.2rem}
+
+/* ── 放大 ── */
+#zoom{position:fixed;inset:0;background:rgba(20,18,14,.82);display:flex;align-items:center;justify-content:center;padding:3vmin;z-index:20}
+.zbox{background:var(--n1);border:4px solid var(--ink);border-radius:24px;width:min(1400px,100%);max-height:100%;overflow:auto;padding:4vmin 5vmin;box-shadow:10px 10px 0 #000}
+.zq{font-size:clamp(1rem,2.2vw,1.8rem);font-weight:700;color:var(--muted);margin:0 0 .4em}
+.zt{font-size:clamp(1.8rem,5.2vw,5rem);font-weight:800;line-height:1.3;white-space:pre-wrap;word-break:break-word;margin:0 0 .5em}
+.zwho{font-size:clamp(1rem,2vw,1.7rem);font-weight:700}
+.zbar{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:2vmin}
+.zblock+.zblock{border-top:2px dashed var(--ink);padding-top:.6em;margin-top:.2em}
+#qrZoom{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin;z-index:30;cursor:zoom-out;text-align:center;padding:16px}
+#qrBig img,#qrBig canvas{width:min(70vmin,640px);height:min(70vmin,640px)}
+#qrZoom .pin{font-size:clamp(2rem,7vmin,5rem)}
+
+/* ── 對話框 ── */
+dialog{border:3px solid var(--ink);border-radius:18px;padding:20px;max-width:min(560px,92vw);width:100%}
+dialog::backdrop{background:rgba(20,18,14,.6)}
+dialog h2{margin:0 0 10px;font-size:1.2rem}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input[type=text],textarea{width:100%;font:inherit;border:2px solid var(--ink);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+.drow{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+
+/* ── 手機作答 ── */
+#join{max-width:620px;margin:0 auto;padding:18px 16px 90px}
+#join h1{font-size:1.5rem;margin:0 0 4px}
+#join .lead{color:var(--muted);margin:0 0 6px}
+#jstat{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
+.qcard{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:14px 16px;margin-top:14px}
+.qcard label{margin:0 0 8px;font-size:1.1rem}
+.cnt{font-size:.82rem;color:var(--muted);text-align:right;margin-top:2px}
+#send{width:100%;margin-top:18px;font-size:1.15rem;min-height:54px}
+.done{background:var(--n3);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;margin-top:16px;font-weight:700}
+.warn{font-size:.9rem;color:var(--muted);margin-top:14px}
+
+@media (max-width:820px){
+ .body{flex-direction:column}
+ .side{width:auto;border-right:none;border-bottom:2px solid var(--ink)}
+ #host{height:auto;min-height:100%}
+ .qtitle{font-size:1.2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- 主持人 -->
+<div id="host" hidden>
+  <div class="top">
+    <h1 id="hTitle">回答牆</h1>
+    <span class="pill" id="hConn">連線中…</span>
+    <span class="pill" id="hCount">0 人已回答</span>
+    <span class="sp"></span>
+    <button class="btn o sm" id="bSide">隱藏 QR</button>
+    <button class="btn o sm" id="bAdd">代填一筆</button>
+    <button class="btn o sm" id="bEdit">改題目</button>
+    <button class="btn o sm" id="bCsv">下載 CSV</button>
+    <button class="btn o sm" id="bClear">清空</button>
+    <button class="btn o sm" id="bFull">全螢幕</button>
+  </div>
+  <div class="body">
+    <aside class="side" id="side">
+      <h2>手機掃這裡作答</h2>
+      <div id="qr" title="點一下放大 QR code" role="button" tabindex="0" aria-label="放大 QR code"></div>
+      <div class="pin" id="hPin"></div>
+      <div class="url" id="hUrl"></div>
+      <p>掃不到：用手機瀏覽器打開上面的網址。<br>連不上：院內 Wi-Fi 可能擋住連線，請改用手機行動網路，或由講師按「代填一筆」。</p>
+      <p>這一頁要一直開著。答案只存在這台電腦的瀏覽器，不會上傳到任何伺服器。</p>
+    </aside>
+    <div class="wallWrap">
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="qtitle" id="qTitle"></div>
+      <div id="wall" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<div id="zoom" hidden role="dialog" aria-modal="true" aria-label="放大檢視">
+  <div class="zbox" id="zbox">
+    <div id="zBody"></div>
+    <div class="zbar">
+      <div class="zwho" id="zWho"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn o" id="zPrev">← 上一則</button>
+        <button class="btn o" id="zNext">下一則 →</button>
+        <button class="btn o" id="zDel">刪除這則</button>
+        <button class="btn" id="zClose">關閉（Esc）</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="qrZoom" hidden>
+  <div style="font-size:clamp(1.4rem,4vmin,3rem);font-weight:800">手機掃 QR code 作答</div>
+  <div id="qrBig"></div>
+  <div class="pin" id="zPin"></div>
+  <div class="url" id="zUrl" style="font-size:clamp(.9rem,2.4vmin,1.6rem)"></div>
+  <div style="color:var(--muted)">點任何地方關閉</div>
+</div>
+
+<dialog id="dEdit">
+  <h2>改題目</h2>
+  <label for="eTitle">牆的標題</label><input type="text" id="eTitle" maxlength="30">
+  <label for="e0">第 1 題</label><input type="text" id="e0" maxlength="60">
+  <label for="e1">第 2 題</label><input type="text" id="e1" maxlength="60">
+  <label for="e2">第 3 題（留空就只問前面幾題）</label><input type="text" id="e2" maxlength="60">
+  <div class="drow"><button class="btn o" id="eCancel">取消</button><button class="btn" id="eSave">儲存</button></div>
+</dialog>
+
+<dialog id="dAdd">
+  <h2>代填一筆（手機連不上的人用）</h2>
+  <label for="aName">暱稱</label><input type="text" id="aName" maxlength="12">
+  <div id="aQs"></div>
+  <div class="drow"><button class="btn o" id="aCancel">取消</button><button class="btn" id="aSave">貼到牆上</button></div>
+</dialog>
+
+<!-- 手機作答 -->
+<div id="join" hidden>
+  <h1 id="jTitle">回答牆</h1>
+  <p class="lead">寫好按「送出」，答案會出現在教室的大螢幕上。送出後還可以修改。</p>
+  <div id="jstat"><span class="pill" id="jConn">連線中…</span></div>
+  <div class="qcard"><label for="jName">暱稱（會顯示在牆上，可以不填）</label><input type="text" id="jName" maxlength="12" autocomplete="off" placeholder="例如：小美"></div>
+  <div id="jQs"></div>
+  <button class="btn" id="send">送出</button>
+  <div class="done" id="jDone" hidden>已送出，請看大螢幕。想改答案，改好再按一次「送出修改」。</div>
+  <p class="warn">請不要寫病人的姓名、病歷號或其他可以認出個人的資料。</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+var PREFIX='tyai-wall-', PEER_SRC='https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js', QR_SRC='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+var DEF={title:'破冰回答牆',qs:['你最常使用的 AI 是哪一個？','你最常利用 AI 在什麼地方？','你今天想要製作什麼樣的程式，來解決什麼樣的問題？']};
+var MAXLEN=120, MAXN=300, COLORS=6;
+function $(id){return document.getElementById(id)}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function clean(s,n){return String(s==null?'':s).replace(/[\u0000-\u0008\u000b-\u001f]/g,'').trim().slice(0,n)}
+function load(src,test){return new Promise(function(ok,no){if(test())return ok();var s=document.createElement('script');s.src=src;s.onload=function(){test()?ok():no()};s.onerror=no;document.head.appendChild(s)})}
+function rid(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36)}
+var params=new URLSearchParams(location.search), joinPin=(params.get('join')||'').replace(/\D/g,'').slice(0,6);
+
+if(joinPin.length===6) runJoin(joinPin); else runHost();
+
+/* ════════ 主持人 ════════ */
+function runHost(){
+  $('host').hidden=false;
+  var S=lsGet('wall-host',null)||{};
+  if(!S.pin)S.pin=String(Math.floor(100000+Math.random()*900000));
+  if(!S.cfg||!S.cfg.qs)S.cfg=JSON.parse(JSON.stringify(DEF));
+  if(!Array.isArray(S.items))S.items=[];
+  var tab=0, zoomI=-1, peer=null, conns=[], fails=0;
+  function save(){lsSet('wall-host',S)}
+  save();
+  var url=location.origin+location.pathname+'?join='+S.pin;
+  function qs(){return S.cfg.qs.filter(function(q){return q})}
+
+  /* QR */
+  $('hPin').textContent=S.pin;$('zPin').textContent='代碼 '+S.pin;$('hUrl').textContent=url.replace(/^https?:\/\//,'');$('zUrl').textContent=url.replace(/^https?:\/\//,'');
+  load(QR_SRC,function(){return !!window.QRCode}).then(function(){
+    new QRCode($('qr'),{text:url,width:460,height:460,correctLevel:QRCode.CorrectLevel.M});
+    new QRCode($('qrBig'),{text:url,width:900,height:900,correctLevel:QRCode.CorrectLevel.M});
+  },function(){$('qr').textContent='QR code 載入失敗，請用下面的網址'});
+  function qrZoom(on){$('qrZoom').hidden=!on}
+  $('qr').onclick=function(){qrZoom(true)};$('qr').onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();qrZoom(true)}};
+  $('qrZoom').onclick=function(){qrZoom(false)};
+
+  /* 畫面 */
+  function list(){ // 目前分頁要顯示的項目
+    var n=qs().length;
+    if(tab>=n) return S.items.filter(function(it){return it.ans.some(function(a){return a})});
+    return S.items.filter(function(it){return it.ans[tab]});
+  }
+  function render(){
+    var Q=qs(), tabs=$('tabs');tabs.textContent='';
+    if(tab>Q.length)tab=0;
+    Q.concat(['全部']).forEach(function(q,i){
+      var b=el('button','tab'+(i===tab?' on':''),i<Q.length?('第 '+(i+1)+' 題'):'全部');
+      b.setAttribute('role','tab');b.setAttribute('aria-selected',i===tab?'true':'false');
+      b.onclick=function(){tab=i;render()};tabs.appendChild(b);
+    });
+    $('hTitle').textContent=S.cfg.title||'回答牆';document.title=(S.cfg.title||'回答牆');
+    $('qTitle').textContent=tab<Q.length?Q[tab]:'每個人的全部回答';
+    $('hCount').textContent=S.items.length+' 人已回答';
+    var w=$('wall'), L=list();w.textContent='';
+    if(!L.length){w.appendChild(el('div','empty','還沒有人回答。請大家用手機掃左邊的 QR code。'));return}
+    L.forEach(function(it,i){
+      var n=el('button','note');n.type='button';n.style.background='var(--n'+(it.c||1)+')';
+      n.appendChild(el('div','who',it.name||'匿名'));
+      if(tab<Q.length) n.appendChild(el('div','txt',it.ans[tab]));
+      else Q.forEach(function(q,k){if(it.ans[k]){n.appendChild(el('div','q','第 '+(k+1)+' 題'));n.appendChild(el('div','txt',it.ans[k]))}});
+      n.setAttribute('aria-label','放大 '+(it.name||'匿名')+' 的回答');
+      n.onclick=function(){openZoom(i)};
+      w.appendChild(n);
+    });
+  }
+  function openZoom(i){
+    var L=list();if(!L.length){closeZoom();return}
+    zoomI=(i+L.length)%L.length;var it=L[zoomI], Q=qs(), b=$('zBody');b.textContent='';
+    $('zbox').style.background='var(--n'+(it.c||1)+')';
+    if(tab<Q.length){b.appendChild(el('p','zq',Q[tab]));b.appendChild(el('p','zt',it.ans[tab]))}
+    else Q.forEach(function(q,k){if(!it.ans[k])return;var d=el('div','zblock');d.appendChild(el('p','zq',q));var t=el('p','zt',it.ans[k]);t.style.fontSize='clamp(1.4rem,3.4vw,3.2rem)';d.appendChild(t);b.appendChild(d)});
+    $('zWho').textContent=(it.name||'匿名')+'　（'+(zoomI+1)+' / '+L.length+'）';
+    $('zoom').hidden=false;$('zClose').focus();
+  }
+  function closeZoom(){$('zoom').hidden=true;zoomI=-1}
+  $('zClose').onclick=closeZoom;
+  $('zPrev').onclick=function(){openZoom(zoomI-1)};$('zNext').onclick=function(){openZoom(zoomI+1)};
+  $('zDel').onclick=function(){var L=list(),it=L[zoomI];if(!it)return;if(!confirm('確定刪除「'+(it.name||'匿名')+'」的回答嗎？'))return;S.items=S.items.filter(function(x){return x!==it});save();closeZoom();render()};
+  $('zoom').onclick=function(e){if(e.target===$('zoom'))closeZoom()};
+  addEventListener('keydown',function(e){
+    if(document.querySelector('dialog[open]'))return;
+    if(!$('qrZoom').hidden){if(e.key==='Escape')qrZoom(false);return}
+    if($('zoom').hidden)return;
+    if(e.key==='Escape')closeZoom();else if(e.key==='ArrowRight')openZoom(zoomI+1);else if(e.key==='ArrowLeft')openZoom(zoomI-1);
+  });
+
+  function upsert(id,name,ans){
+    var Q=S.cfg.qs, a=[0,1,2].map(function(k){return Q[k]?clean(ans&&ans[k],MAXLEN):''});
+    if(!a.some(function(x){return x}))return false;
+    var it=S.items.filter(function(x){return x.id===id})[0];
+    if(it){it.name=clean(name,12);it.ans=a}
+    else{if(S.items.length>=MAXN)return false;S.items.push({id:id,name:clean(name,12),ans:a,c:1+Math.floor(Math.random()*COLORS),t:Date.now()})}
+    save();render();if(!$('zoom').hidden)openZoom(Math.min(zoomI,list().length-1));return true;
+  }
+
+  /* 工具列 */
+  $('bSide').onclick=function(){var h=!$('side').hidden;$('side').hidden=h;this.textContent=h?'顯示 QR':'隱藏 QR'};
+  $('bFull').onclick=function(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(function(){})}catch(e){}};
+  $('bClear').onclick=function(){if(!S.items.length)return;if(!confirm('確定清空牆上 '+S.items.length+' 筆回答嗎？清掉就救不回來，需要的話請先下載 CSV。'))return;S.items=[];save();render()};
+  $('bCsv').onclick=function(){
+    var Q=S.cfg.qs,rows=[['暱稱'].concat(Q.filter(function(q){return q}))];
+    S.items.forEach(function(it){rows.push([it.name||'匿名'].concat(it.ans.filter(function(a,k){return Q[k]})))});
+    var csv='﻿'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\r\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='回答牆.csv';document.body.appendChild(a);a.click();a.remove();
+  };
+  $('bEdit').onclick=function(){$('eTitle').value=S.cfg.title;[0,1,2].forEach(function(k){$('e'+k).value=S.cfg.qs[k]||''});$('dEdit').showModal()};
+  $('eCancel').onclick=function(){$('dEdit').close()};
+  $('eSave').onclick=function(){
+    var q=[0,1,2].map(function(k){return clean($('e'+k).value,60)});
+    if(!q[0]){alert('第 1 題不能空白');return}
+    S.cfg={title:clean($('eTitle').value,30)||'回答牆',qs:q};save();$('dEdit').close();render();
+    conns.forEach(function(c){try{c.send({t:'q',cfg:S.cfg})}catch(e){}});
+  };
+  $('bAdd').onclick=function(){
+    var box=$('aQs');box.textContent='';$('aName').value='';
+    S.cfg.qs.forEach(function(q,k){if(!q)return;var l=el('label',null,q);l.htmlFor='a'+k;var t=el('textarea');t.id='a'+k;t.maxLength=MAXLEN;box.appendChild(l);box.appendChild(t)});
+    $('dAdd').showModal();
+  };
+  $('aCancel').onclick=function(){$('dAdd').close()};
+  $('aSave').onclick=function(){
+    var a=[0,1,2].map(function(k){var t=$('a'+k);return t?t.value:''});
+    if(!upsert('m-'+rid(),$('aName').value,a)){alert('至少要填一題');return}
+    $('dAdd').close();
+  };
+  render();
+
+  /* 連線 */
+  function stat(txt,cls){var p=$('hConn');p.textContent=txt;p.className='pill'+(cls?' '+cls:'')}
+  function start(){
+    if(peer){try{peer.destroy()}catch(e){}}
+    stat('連線中…');
+    var p=new Peer(PREFIX+S.pin,{debug:0});peer=p;
+    var wd=setTimeout(function(){if(peer===p&&!p.open){fails++;stat(fails>=3?'連不上連線伺服器，可改用手機熱點（重試中）':'連線較慢，重試中…','bad');start()}},12000);
+    p.on('open',function(){clearTimeout(wd);fails=0;stat('已上線，可以開始掃描','ok')});
+    p.on('connection',function(c){
+      conns.push(c);
+      c.on('open',function(){try{c.send({t:'q',cfg:S.cfg})}catch(e){}});
+      c.on('data',function(d){
+        if(!d||typeof d!=='object')return;
+        if(d.t==='a'){var ok=upsert('p-'+clean(d.id,40),d.name,Array.isArray(d.ans)?d.ans:[]);try{c.send({t:ok?'ok':'no'})}catch(e){}}
+        else if(d.t==='hi'){try{c.send({t:'q',cfg:S.cfg})}catch(e){}}
+      });
+      c.on('close',function(){conns=conns.filter(function(x){return x!==c})});
+      c.on('error',function(){conns=conns.filter(function(x){return x!==c})});
+    });
+    p.on('disconnected',function(){if(peer!==p)return;stat('連線中斷，重新連線中…','bad');setTimeout(function(){if(peer===p&&!p.destroyed){try{p.reconnect()}catch(e){start()}}},1500)});
+    p.on('error',function(e){
+      if(peer!==p)return;clearTimeout(wd);
+      if(e&&e.type==='unavailable-id'){stat('這個代碼還被佔用（可能另一個分頁也開著），重試中…','bad');setTimeout(function(){if(peer===p)start()},4000)}
+      else if(e&&(e.type==='network'||e.type==='server-error'||e.type==='socket-error'||e.type==='socket-closed')){stat('連不上連線伺服器，重試中…','bad');setTimeout(function(){if(peer===p)start()},4000)}
+    });
+  }
+  load(PEER_SRC,function(){return !!window.Peer}).then(start,function(){stat('連線程式載入失敗，請確認這台電腦有網路','bad')});
+  addEventListener('online',function(){if(peer&&peer.disconnected)start()});
+}
+
+/* ════════ 手機 ════════ */
+function runJoin(pin){
+  $('join').hidden=false;
+  var me=lsGet('wall-me',null)||{};if(!me.id){me.id=rid()}
+  if(me.pin!==pin){me={id:me.id,pin:pin,name:me.name||'',ans:['','',''],sent:false}}
+  function save(){lsSet('wall-me',me)}save();
+  var cfg=JSON.parse(JSON.stringify(DEF)), peer=null, conn=null, tries=0, pending=false, built='';
+  $('jName').value=me.name||'';
+  $('jName').oninput=function(){me.name=this.value;save()};
+  function stat(txt,cls){var p=$('jConn');p.textContent=txt;p.className='pill'+(cls?' '+cls:'')}
+  function build(){
+    var key=JSON.stringify(cfg);if(key===built)return;built=key;
+    $('jTitle').textContent=cfg.title||'回答牆';document.title=cfg.title||'回答牆';
+    var box=$('jQs');box.textContent='';
+    cfg.qs.forEach(function(q,k){
+      if(!q)return;
+      var c=el('div','qcard'),l=el('label',null,(k+1)+'. '+q),t=el('textarea'),n=el('div','cnt');
+      l.htmlFor='j'+k;t.id='j'+k;t.maxLength=MAXLEN;t.value=me.ans[k]||'';t.placeholder='在這裡輸入';
+      function cnt(){n.textContent=t.value.length+' / '+MAXLEN}
+      t.oninput=function(){me.ans[k]=t.value;save();cnt()};cnt();
+      c.appendChild(l);c.appendChild(t);c.appendChild(n);box.appendChild(c);
+    });
+    $('send').textContent=me.sent?'送出修改':'送出';$('jDone').hidden=!me.sent;
+  }
+  build();
+  function ready(){return conn&&conn.open}
+  function push(){
+    if(!ready())return false;
+    try{conn.send({t:'a',id:me.id,name:clean(me.name,12),ans:me.ans.map(function(a){return clean(a,MAXLEN)})});return true}catch(e){return false}
+  }
+  $('send').onclick=function(){
+    if(!me.ans.some(function(a,k){return cfg.qs[k]&&clean(a,MAXLEN)})){alert('至少寫一題再送出');return}
+    pending=true;$('send').disabled=true;$('send').textContent='送出中…';
+    if(!push()){stat('還沒連上，連上後會自動送出…','bad');connect()}
+    setTimeout(function(){if(pending){$('send').disabled=false;$('send').textContent='再送一次';stat('還沒送到大螢幕，請再按一次；一直不行請改用行動網路，或請講師代填','bad')}},9000);
+  };
+  function connect(){
+    if(peer){try{peer.destroy()}catch(e){}}
+    conn=null;stat('連線中…');
+    var p=new Peer({debug:0});peer=p;
+    var guard=setTimeout(function(){if(peer===p&&!ready())retry()},12000);
+    p.on('open',function(){
+      var c=p.connect(PREFIX+pin,{reliable:true});conn=c;
+      c.on('open',function(){clearTimeout(guard);tries=0;stat('已連上大螢幕','ok');try{c.send({t:'hi'})}catch(e){}if(pending)push()});
+      c.on('data',function(d){
+        if(!d||typeof d!=='object')return;
+        if(d.t==='q'&&d.cfg&&Array.isArray(d.cfg.qs)){cfg={title:clean(d.cfg.title,30),qs:[0,1,2].map(function(k){return clean(d.cfg.qs[k],60)})};build()}
+        else if(d.t==='ok'){pending=false;me.sent=true;save();$('send').disabled=false;$('send').textContent='送出修改';$('jDone').hidden=false;stat('已送出','ok');try{$('jDone').scrollIntoView({block:'nearest'})}catch(e){}}
+        else if(d.t==='no'){pending=false;$('send').disabled=false;$('send').textContent='送出';alert('沒有送成功：內容是空的，或牆已經滿了。')}
+      });
+      c.on('close',function(){if(peer===p){stat('連線中斷，重新連線中…','bad');retry()}});
+      c.on('error',function(){if(peer===p)retry()});
+    });
+    p.on('error',function(e){
+      if(peer!==p)return;clearTimeout(guard);
+      if(e&&e.type==='peer-unavailable'){stat('找不到大螢幕：請確認講師的回答牆頁面開著，稍後自動重試','bad')}
+      else stat('連線有問題，重試中…','bad');
+      retry();
+    });
+    p.on('disconnected',function(){if(peer===p&&!ready())retry()});
+  }
+  var rt=null;
+  function retry(){clearTimeout(rt);tries++;rt=setTimeout(connect,Math.min(8000,1500*tries))}
+  load(PEER_SRC,function(){return !!window.Peer}).then(connect,function(){stat('連線程式載入失敗，請確認手機有網路後重新整理','bad')});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&!ready())connect()});
+}
+})();
+</script>
+<script src="https://mattsue1003.github.io/oth-report-button/report.js" data-site="桃園醫院糖尿病中心 AI 工作坊｜回答牆" defer></script>
+</body>
+</html>
