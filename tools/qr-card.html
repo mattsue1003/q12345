@@ -75,7 +75,7 @@ function vcard(d){
   var L=['BEGIN:VCARD','VERSION:3.0','N:'+esc(d.n)+';;;;','FN:'+esc(d.n)];
   if(d.o)L.push('ORG:'+esc(d.o));
   if(d.j)L.push('TITLE:'+esc(d.j));
-  if(d.t)L.push('TEL;TYPE=WORK,VOICE:'+d.t.replace(/[^0-9+#*,;\-() ]/g,'').trim());
+  if(d.t)L.push('TEL;TYPE=WORK,VOICE:'+d.t.replace(/\s*(分機|轉|ext\.?|#)\s*/gi,',').replace(/[^0-9+*,\-() ]/g,'').replace(/\s+/g,' ').trim());
   if(d.e)L.push('EMAIL;TYPE=WORK:'+d.e);
   L.push('END:VCARD');return L.join('\r\n');
 }
