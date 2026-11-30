@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>尾牙抽獎戳戳樂</title>
+<style>
+:root{--ink:#2a1a12;--muted:#7a5f50;--bg:#fff4e0;--red:#d7332b;--red-d:#a81f19;--gold:#f5b800;--gold-l:#ffe28a;--card:#fffdf7;--line:#e9d7b5;--green:#2f9e58;--blue:#2f6fdd}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(circle at 20% 0%,#ffe9b8,transparent 45%),radial-gradient(circle at 90% 10%,#ffd3c9,transparent 40%),var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:17px;line-height:1.55}
+button{font:inherit;cursor:pointer}
+.btn{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;min-height:44px}
+.btn.p{background:var(--red);border-color:var(--red-d);color:#fff}
+.btn:focus-visible,.cell:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 18px}
+header h1{font-size:clamp(1.3rem,3vw,2rem);margin:0 8px 0 0;color:var(--red-d);letter-spacing:.04em}
+.pill{border:2px solid var(--line);background:#fff;border-radius:999px;padding:3px 14px;font-weight:700;white-space:nowrap}
+.sp{flex:1}
+main{display:flex;gap:18px;padding:0 18px 90px;align-items:flex-start;flex-wrap:wrap}
+#board{flex:1 1 520px;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,1.2vw,14px);max-width:min(100%,calc(100vh - 150px));margin:0 auto}
+.cell{aspect-ratio:1;border:3px solid var(--red-d);border-radius:18%;background:radial-gradient(circle at 35% 30%,#ff7a6e,var(--red) 60%,var(--red-d));color:#fff;font-weight:900;font-size:clamp(1.3rem,4.2vw,3rem);display:flex;align-items:center;justify-content:center;box-shadow:0 5px 0 var(--red-d),0 8px 14px rgba(0,0,0,.18);position:relative;padding:4px;transition:transform .12s}
+.cell:hover{transform:translateY(-2px)}
+.cell:active{transform:translateY(3px);box-shadow:0 2px 0 var(--red-d)}
+.cell::after{content:"";position:absolute;inset:14%;border:2px dashed rgba(255,255,255,.55);border-radius:50%}
+.cell.open{background:var(--card);border-color:var(--line);color:var(--ink);box-shadow:inset 0 3px 8px rgba(0,0,0,.14);cursor:zoom-in;font-size:clamp(.7rem,1.5vw,1.05rem);font-weight:700;text-align:center;line-height:1.25;word-break:break-word;overflow:hidden}
+.cell.open::after{display:none}
+.cell.open.prize{background:var(--gold-l);border-color:var(--gold)}
+.cell.open .k{display:block;font-size:.8em;color:var(--muted)}
+aside{flex:1 1 260px;max-width:380px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+aside h2{font-size:1.1rem;margin:0 0 8px}
+#log{margin:0;padding:0;list-style:none;max-height:52vh;overflow:auto}
+#log li{padding:8px 0;border-bottom:1px dashed var(--line);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+#log .n{font-weight:900;color:var(--red-d);min-width:2.2em}
+#log .w{font-weight:700}
+#log .t{flex:1 1 140px}
+#log .tag{font-size:.8rem;border-radius:999px;padding:1px 8px;background:var(--gold-l);font-weight:700}
+#log .tag.task{background:#dff0ff}
+.empty{color:var(--muted)}
+/* reveal */
+#reveal{position:fixed;inset:0;background:rgba(40,20,10,.78);display:flex;align-items:center;justify-content:center;padding:3vmin;z-index:20}
+.rbox{background:var(--card);border:5px solid var(--gold);border-radius:28px;width:min(1100px,100%);max-height:100%;overflow:auto;padding:4vmin 5vmin;text-align:center;box-shadow:0 0 0 8px var(--red),0 20px 60px rgba(0,0,0,.4);animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.4) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.rbox{animation:none}.cell{transition:none}#confetti{display:none}}
+.rkind{display:inline-block;font-weight:900;font-size:clamp(1rem,2.4vw,1.8rem);border-radius:999px;padding:4px 22px;background:var(--gold);color:var(--ink)}
+.rkind.task{background:var(--blue);color:#fff}
+.rnum{font-size:clamp(1rem,2vw,1.5rem);color:var(--muted);font-weight:700;margin:.6em 0 0}
+.rtext{font-size:clamp(2rem,6.5vw,5.5rem);font-weight:900;line-height:1.25;margin:.25em 0 .4em;word-break:break-word}
+.rrow{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.rrow input{font:inherit;border:2px solid var(--ink);border-radius:12px;padding:9px 12px;width:min(260px,70vw);background:#fff;color:var(--ink)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:25}
+dialog{border:3px solid var(--ink);border-radius:18px;padding:20px;max-width:min(680px,94vw);width:100%;color:var(--ink);background:#fff}
+dialog::backdrop{background:rgba(40,20,10,.6)}
+dialog h2{margin:0 0 6px;font-size:1.25rem}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input[type=text],textarea{width:100%;font:inherit;border:2px solid var(--ink);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:150px;resize:vertical}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hint{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+.drow{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+@media (max-width:700px){.cols{grid-template-columns:1fr}main{padding:0 10px 90px}aside{max-width:none}#board{max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">尾牙抽獎戳戳樂</h1>
+  <span class="pill" id="left">還有 25 格</span>
+  <span class="sp"></span>
+  <button class="btn" id="bSet" type="button">設定獎品與任務</button>
+  <button class="btn" id="bSound" type="button" aria-pressed="true">音效：開</button>
+  <button class="btn" id="bCsv" type="button">下載名單</button>
+  <button class="btn" id="bNew" type="button">重新洗牌</button>
+  <button class="btn" id="bFull" type="button">全螢幕</button>
+</header>
+<main>
+  <div id="board" role="grid" aria-label="5 乘 5 戳戳樂"></div>
+  <aside>
+    <h2>戳到什麼</h2>
+    <ul id="log" aria-live="polite"></ul>
+    <p class="hint">怎麼玩：輪到的人喊一個號碼，主持人點那一格。戳到獎品就領獎，戳到任務就完成任務。點已經戳開的格子可以再看一次。</p>
+  </aside>
+</main>
+
+<div id="reveal" hidden role="dialog" aria-modal="true" aria-labelledby="rText">
+  <div class="rbox">
+    <div class="rkind" id="rKind"></div>
+    <p class="rnum" id="rNum"></p>
+    <p class="rtext" id="rText"></p>
+    <div class="rrow">
+      <label for="rWho" style="margin:0">戳的人</label><input id="rWho" type="text" maxlength="12" placeholder="暱稱（可以不填）" autocomplete="off">
+      <button class="btn p" id="rOk" type="button">確定（Enter）</button>
+    </div>
+  </div>
+</div>
+<canvas id="confetti"></canvas>
+
+<dialog id="dSet">
+  <h2>設定獎品與任務</h2>
+  <p class="hint">一行一項。獎品要好幾份，在後面加「x 數量」，例如「咖啡兌換券 x 3」。獎品不到 25 個時，剩下的格子用任務補滿；任務不夠會重複使用。</p>
+  <label for="sTitle">活動名稱</label><input type="text" id="sTitle" maxlength="20">
+  <div class="cols">
+    <div><label for="sPrize">獎品</label><textarea id="sPrize"></textarea><p class="hint" id="sCount"></p></div>
+    <div><label for="sTask">任務</label><textarea id="sTask"></textarea></div>
+  </div>
+  <p class="hint">按「儲存並重新洗牌」會清掉目前戳開的格子和名單。</p>
+  <div class="drow"><button class="btn" id="sDef" type="button">還原預設</button><button class="btn" id="sCancel" type="button">取消</button><button class="btn p" id="sSave" type="button">儲存並重新洗牌</button></div>
+</dialog>
+
+<script>
+(function(){
+'use strict';
+var N=25,KEY='lucky-poke-v1';
+var DEF={title:'尾牙抽獎戳戳樂',
+ prizes:['頭獎：神祕大獎','二獎：下午茶一份','咖啡兌換券 x 3','零食大禮包 x 2','提早下班 30 分鐘券','主管請喝飲料','免排一次值日生'],
+ tasks:['跟左右兩邊的人擊掌','說一句今年最感謝的人','模仿一種動物叫三聲','帶大家喊一句新年口號','用台語說「新年快樂」','說出今年學到的一件新東西','做出最誇張的笑臉 3 秒','稱讚右邊的人一句話','唱一句你最喜歡的歌','帶大家做一個伸展動作','說一個今年最好笑的事','跟主持人猜拳，贏了再戳一次','指定一位同事幫你完成下一個任務','說出三種你用過的 AI 工具','用一句話介紹你旁邊的人','原地轉一圈說「我最棒」','分享一個明年的小目標']};
+function $(id){return document.getElementById(id)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function clean(s,n){return String(s==null?'':s).replace(/[\u0000-\u001f]/g,' ').trim().slice(0,n)}
+function lines(s){return String(s).split('\n').map(function(x){return clean(x,40)}).filter(Boolean)}
+function expand(list){var out=[];list.forEach(function(x){var m=x.match(/^(.*?)[\s　]*[xX×＊*][\s　]*(\d{1,2})$/);if(m&&m[1].trim()){var k=Math.min(25,Math.max(1,+m[2]));for(var i=0;i<k;i++)out.push(m[1].trim())}else out.push(x)});return out}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.cells&&s.cells.length===N)return s}catch(e){}return null}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function deal(cfg){
+  var P=expand(cfg.prizes).slice(0,N),T=cfg.tasks.length?cfg.tasks:DEF.tasks,cells=[];
+  P.forEach(function(p){cells.push({k:'p',t:p,o:0,w:''})});
+  var pool=shuffle(T.slice()),i=0;
+  while(cells.length<N){if(i>=pool.length){pool=shuffle(T.slice());i=0}cells.push({k:'t',t:pool[i++],o:0,w:''})}
+  return {cfg:cfg,cells:shuffle(cells),seq:0,sound:true};
+}
+var S=load()||deal(JSON.parse(JSON.stringify(DEF)));
+if(S.sound==null)S.sound=true;
+save();
+
+/* 音效 */
+var ac=null;
+function audio(){if(!S.sound)return null;if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(ac.state==='suspended')ac.resume();return ac}
+function tone(f,d,type,when,vol){var a=audio();if(!a)return;var o=a.createOscillator(),g=a.createGain(),t=a.currentTime+(when||0);o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.18,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)}
+function sndPoke(){tone(180,.12,'square',0,.14);tone(90,.18,'sawtooth',.03,.1)}
+function sndPrize(){[523,659,784,1047,1319].forEach(function(f,i){tone(f,.28,'triangle',i*.1,.2)})}
+function sndTask(){tone(440,.14,'triangle',0);tone(587,.2,'triangle',.13)}
+
+/* 彩帶 */
+var cv=$('confetti'),cx=cv.getContext('2d'),parts=[],raf=0;
+function burst(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  cv.width=innerWidth;cv.height=innerHeight;var cols=['#d7332b','#f5b800','#2f9e58','#2f6fdd','#ff8fb1'];
+  for(var i=0;i<140;i++)parts.push({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*16,vy:-Math.random()*14-3,s:6+Math.random()*8,c:cols[i%5],r:Math.random()*6,l:90+Math.random()*50});
+  if(!raf)tick();
+}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(function(p){return p.l>0});parts.forEach(function(p){p.vy+=.38;p.x+=p.vx;p.y+=p.vy;p.r+=.2;p.l--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);cx.restore()});raf=parts.length?requestAnimationFrame(tick):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+
+/* 畫面 */
+var cur=-1,lastFocus=null;
+function render(){
+  $('title').textContent=S.cfg.title||DEF.title;document.title=S.cfg.title||DEF.title;
+  var b=$('board');b.textContent='';
+  S.cells.forEach(function(c,i){
+    var x=el('button','cell'+(c.o?' open'+(c.k==='p'?' prize':''):''));x.type='button';
+    if(c.o){var s=el('span');s.appendChild(el('span','k',(c.k==='p'?'獎品':'任務')+(c.w?'｜'+c.w:'')));s.appendChild(document.createTextNode(c.t));x.appendChild(s);x.setAttribute('aria-label',(i+1)+' 號，已戳開：'+c.t)}
+    else{x.textContent=i+1;x.setAttribute('aria-label',(i+1)+' 號，還沒戳')}
+    x.onclick=function(){poke(i)};b.appendChild(x);
+  });
+  var left=S.cells.filter(function(c){return !c.o}).length;
+  $('left').textContent=left?('還有 '+left+' 格'):'全部戳完了';
+  var log=$('log');log.textContent='';
+  var opened=S.cells.map(function(c,i){return {c:c,i:i}}).filter(function(x){return x.c.o}).sort(function(a,b){return b.c.o-a.c.o});
+  if(!opened.length){log.appendChild(el('li','empty','還沒有人戳。'));}
+  opened.forEach(function(x){var li=el('li');li.appendChild(el('span','n',(x.i+1)+' 號'));var tg=el('span','tag'+(x.c.k==='t'?' task':''),x.c.k==='p'?'獎品':'任務');li.appendChild(tg);li.appendChild(el('span','t',x.c.t));if(x.c.w)li.appendChild(el('span','w',x.c.w));log.appendChild(li)});
+  $('bSound').textContent='音效：'+(S.sound?'開':'關');$('bSound').setAttribute('aria-pressed',S.sound?'true':'false');
+}
+function poke(i){
+  var c=S.cells[i],first=!c.o;
+  if(first){c.o=++S.seq;save();sndPoke();setTimeout(function(){c.k==='p'?(sndPrize(),burst()):sndTask()},160)}
+  cur=i;lastFocus=document.activeElement;
+  var k=$('rKind');k.textContent=c.k==='p'?'🎁 中獎了':'🎯 任務卡';k.className='rkind'+(c.k==='t'?' task':'');
+  $('rNum').textContent=(i+1)+' 號';$('rText').textContent=c.t;$('rWho').value=c.w||'';
+  render();$('reveal').hidden=false;setTimeout(function(){$('rWho').focus()},50);
+}
+function closeReveal(){
+  if(cur<0)return;S.cells[cur].w=clean($('rWho').value,12);save();cur=-1;$('reveal').hidden=true;render();
+  if(lastFocus&&document.body.contains(lastFocus))lastFocus.focus();
+}
+$('rOk').onclick=closeReveal;
+$('reveal').addEventListener('click',function(e){if(e.target===$('reveal'))closeReveal()});
+addEventListener('keydown',function(e){
+  if(!$('reveal').hidden&&(e.key==='Enter'||e.key==='Escape')){e.preventDefault();closeReveal()}
+});
+
+/* 工具列 */
+$('bSound').onclick=function(){S.sound=!S.sound;save();render()};
+$('bFull').onclick=function(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(function(){})}catch(e){}};
+$('bNew').onclick=function(){if(S.seq&&!confirm('重新洗牌會清掉目前戳開的格子和名單，確定嗎？需要的話請先按「下載名單」。'))return;var sd=S.sound;S=deal(S.cfg);S.sound=sd;save();render()};
+$('bCsv').onclick=function(){
+  var rows=[['順序','號碼','類型','內容','戳的人']];
+  S.cells.map(function(c,i){return {c:c,i:i}}).filter(function(x){return x.c.o}).sort(function(a,b){return a.c.o-b.c.o}).forEach(function(x){rows.push([x.c.o,x.i+1,x.c.k==='p'?'獎品':'任務',x.c.t,x.c.w||''])});
+  if(rows.length===1){alert('還沒有人戳。');return}
+  var csv='﻿'+rows.map(function(r){return r.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(',')}).join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='戳戳樂名單.csv';document.body.appendChild(a);a.click();a.remove();
+};
+function fill(cfg){$('sTitle').value=cfg.title;$('sPrize').value=cfg.prizes.join('\n');$('sTask').value=cfg.tasks.join('\n');count()}
+function count(){var n=expand(lines($('sPrize').value)).length;$('sCount').textContent='目前 '+n+' 個獎品'+(n>N?'，超過 25 格，只會用前 25 個':'，其餘 '+(N-Math.min(n,N))+' 格是任務')}
+$('sPrize').addEventListener('input',count);
+$('bSet').onclick=function(){fill(S.cfg);$('dSet').showModal()};
+$('sCancel').onclick=function(){$('dSet').close()};
+$('sDef').onclick=function(){fill(DEF)};
+$('sSave').onclick=function(){
+  var cfg={title:clean($('sTitle').value,20)||DEF.title,prizes:lines($('sPrize').value),tasks:lines($('sTask').value)};
+  if(!cfg.prizes.length&&!cfg.tasks.length){alert('獎品和任務至少要填一種。');return}
+  if(S.seq&&!confirm('儲存後會重新洗牌，目前戳開的格子和名單會清掉，確定嗎？'))return;
+  var sd=S.sound;S=deal(cfg);S.sound=sd;save();$('dSet').close();render();
+};
+render();
+})();
+</script>
+<script src="https://mattsue1003.github.io/oth-report-button/report.js" data-site="桃園醫院糖尿病中心 AI 工作坊｜尾牙抽獎戳戳樂" defer></script>
+</body>
+</html>
