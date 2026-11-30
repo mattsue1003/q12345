@@ -448,7 +448,7 @@ body.scroll .page{border-radius:0;box-shadow:none;padding:38px max(24px,calc((10
   <div class="card" style="margin-top:18px"><h3 style="margin-top:0">今天的程式範例總覽：都可以先打開玩，再照那一頁的做法自己做</h3><style>.swipehint{display:none}@media (max-width:760px){.swipehint{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 4px;text-align:center}}</style><p class="swipehint">← 表格可以左右滑動 →</p>
     <div class="tbl"><table>
       <tr><th style="width:150px">種類</th><th>範例</th><th style="width:90px">教學頁</th></tr>
-      <tr><td>單頁網頁</td><td><a href="tools/wall.html" target="_blank" rel="noopener">回答牆 ↗</a>、<a href="tools/bomb.html" target="_blank" rel="noopener">傳炸彈 ↗</a>、<a href="tools/lucky-poke.html" target="_blank" rel="noopener">尾牙抽獎戳戳樂 ↗</a>、<a href="tools/hypo-card.html" target="_blank" rel="noopener">低血糖處理卡 ↗</a>、<a href="tools/foot-check.html" target="_blank" rel="noopener">足部檢查 ↗</a>、<a href="tools/glucose-log.html" target="_blank" rel="noopener">血糖紀錄 ↗</a></td><td><a href="#ice">冰</a>、<a href="#tool">T1</a></td></tr>
+      <tr><td>單頁網頁</td><td><a href="tools/wall.html" target="_blank" rel="noopener">回答牆 ↗</a>、<a href="tools/bomb.html" target="_blank" rel="noopener">傳炸彈 ↗</a>、<a href="tools/lucky-poke.html" target="_blank" rel="noopener">尾牙抽獎戳戳樂 ↗</a>、<a href="tools/hypo-card.html" target="_blank" rel="noopener">低血糖處理卡 ↗</a>、<a href="tools/foot-check.html" target="_blank" rel="noopener">足部檢查 ↗</a>、<a href="tools/glucose-log.html" target="_blank" rel="noopener">血糖紀錄 ↗</a>、<a href="tools/qr-card.html" target="_blank" rel="noopener">個人 QR 名片 ↗</a></td><td><a href="#ice">冰</a>、<a href="#tool">T1</a></td></tr>
       <tr><td>拿模板改</td><td>學習單生成器、猜歌遊戲、戳戳樂</td><td><a href="#tpl">模</a></td></tr>
       <tr><td>處理檔案與圖片</td><td><a href="https://mattsue1003.github.io/pdf-convert/" target="_blank" rel="noopener">PDF、圖片轉 Word／PPT ↗</a>、<a href="https://mattsue1003.github.io/image-editor/" target="_blank" rel="noopener">圖片編輯器（去背）↗</a></td><td><a href="#convert">C3</a>、<a href="#imgedit">C4</a></td></tr>
       <tr><td>用到鏡頭</td><td><a href="https://mattsue1003.github.io/air-harp/" target="_blank" rel="noopener">空氣豎琴（手勢抓節點）↗</a></td><td><a href="#airharp">C5</a></td></tr>
@@ -467,6 +467,18 @@ body.scroll .page{border-radius:0;box-shadow:none;padding:38px max(24px,calc((10
     <div class="card"><div class="pill o">範例 2</div><h3 style="margin:8px 0 6px">每日足部自我檢查</h3><p style="margin:0 0 12px">六題勾選，有異常就提醒聯絡衛教師。不儲存答案。</p><div class="ctas" style="margin:0"><a class="btn" href="tools/foot-check.html" target="_blank" rel="noopener">打開 ↗</a><a class="btn o" href="tools/foot-check-src.html" download>⬇ 下載原始檔</a></div></div>
     <div class="card"><div class="pill o">範例 3</div><h3 style="margin:8px 0 6px">血糖紀錄</h3><p style="margin:0 0 12px">紀錄只存在自己的裝置，可下載 CSV 帶去回診。</p><div class="ctas" style="margin:0"><a class="btn" href="tools/glucose-log.html" target="_blank" rel="noopener">打開 ↗</a><a class="btn o" href="tools/glucose-log-src.html" download>⬇ 下載原始檔</a></div></div>
   </div>
+  <div class="card" style="margin:14px 0"><div class="pill o">範例 4｜從點子庫做出來的</div><h3 style="margin:8px 0 6px">個人 QR 名片：填公務聯絡資訊，產生可以掃描加入通訊錄的 QR code</h3>
+    <div class="grid2">
+      <div><p style="margin:0 0 10px">這個範例是把點子庫裡「個人 QR 名片」那一則的四段需求，原封不動貼給 AI 做出來的。起因很生活：交換聯絡方式還在手打。成品是單一檔案，不連網也能用，資料只存在自己的裝置。</p>
+        <div class="ctas" style="margin:0"><a class="btn" href="tools/qr-card.html" target="_blank" rel="noopener">打開 QR 名片 ↗</a><a class="btn o" href="tools/qr-card-src.html" download>⬇ 下載原始檔</a><a class="btn o" href="tool-ideas.html" target="_blank" rel="noopener">在點子庫找這一則 ↗</a></div></div>
+      <div><div class="tbl"><table>
+          <tr><th style="width:130px">需求寫的</th><th>成品怎麼做到</th></tr>
+          <tr><td>掃描加入通訊錄</td><td>QR code 裡放的是通訊錄通用的名片格式，手機相機掃到會問要不要加入聯絡人。</td></tr>
+          <tr><td>不連網也能用</td><td>把產生 QR code 的開源程式直接放進同一個檔案，不用連到外部。</td></tr>
+          <tr><td>重新整理後資料還在</td><td>存在這台裝置的瀏覽器；有「清空」按鈕。</td></tr>
+          <tr><td>驗收</td><td>2026/11/30 用程式解碼確認 QR code 內容正確；兩支不同手機實掃請你自己再試一次。</td></tr>
+        </table></div></div>
+    </div></div>
   <div class="card" style="margin:14px 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--amber-50)"><div style="flex:1 1 320px"><div class="pill a">不知道要做什麼？</div><h3 style="margin:8px 0 4px">微工具點子庫：86 個情境，每個都附可以直接貼的需求</h3><p style="margin:0">依「遇到什麼情況」找點子。除了給病人與家屬的衛教工具，也有自己用的：文書與電腦工作流（檔名、會議記錄、名單比對、交接清單）、行政與排程、手機小工具、生活與自我照顧（睡眠、習慣、記帳、每週回顧）。可以搜尋，也可以按「隨機給我一個」。</p></div><a class="btn" href="tool-ideas.html" target="_blank" rel="noopener">打開點子庫 ↗</a></div>
   <div class="card" style="margin:14px 0"><div class="pill a">做大一點會長這樣</div><h3 style="margin:8px 0 4px">講師做好的兩個完整工具：免登入，打開就能用</h3><p style="margin:0 0 12px">這兩個也是用 AI 做出來的單頁網頁，只是功能多很多。可以直接拿去工作上用，也可以當成「微工具一路加功能」的參考。</p>
     <div class="grid2">
