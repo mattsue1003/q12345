@@ -1348,6 +1348,61 @@ description: 把使用者給的檔案、圖片、文字或網址收進「第二�
         <p style="font-size:.93rem;color:var(--muted);margin:8px 0 0">對話介面和 Agent 都能用這一段。有裝 Skill 的差別是每一關的做法更固定、會留下文件，下一關接得比較穩。</p></div>
     </div>
     <p style="font-size:.93rem;color:var(--muted);margin:12px 0 0">各個 Skill 的用途整理自講師電腦上安裝的版本（2026/11/29 安裝）；這張表和提示語沒有在課堂環境從頭跑過一次。</p></div>
+
+  <div class="card" style="margin-top:18px"><div class="pill o">第 1 關拆開來看</div><h3 style="margin:8px 0 6px"><code>/replica-recon</code>：先把參考對象看懂，寫成一份「拆解地圖」</h3>
+    <p style="margin:0 0 12px">這是整組 Skill 的第一關，後面每一關都照它寫出來的地圖做，所以這一關最值得花時間。它只研究「這個 App 做什麼、使用者怎麼操作」，不拿對方的任何東西。帶學生時，這一關就能看出 Skill 和一般提示語的差別：它有固定的九個步驟，還會留下檔案。</p>
+    <div class="grid2">
+      <div>
+        <h3 style="margin-top:0">怎麼叫出來</h3>
+        <ol class="steps">
+          <li>在 AI Agent 裡開一個新的空資料夾當專案（例如桌面的 <code>my-app</code>）。</li>
+          <li>輸入 <code>/replica-recon</code>，或直接說「我想做自己版本的某某 App」。</li>
+          <li>它會先確認三件事：<b>哪個 App、哪個平台</b>；<b>只做哪一塊</b>；<b>給誰用</b>。範圍講得越小越好，整個 App 都要做的話它會請你縮小。</li>
+        </ol>
+        <h3>可以直接貼的開場（改成你的主題）</h3><div class="prompt">/replica-recon
+
+我想做自己版本的「飲食與醣份紀錄」App。
+1. 參考對象與平台：市面上常見的飲食紀錄 App，我要做的是手機瀏覽器打開的網頁版。
+2. 只做這一塊：搜尋食物、記錄一餐、看當天的熱量與醣份合計。登入、社群、付費功能都不做。
+3. 給誰用：糖尿病病人與家屬，多數是長者。
+
+請只用公開資料（官方說明頁、商店介紹頁、公開的操作影片），不要登入任何帳號。每一步做完先讓我看。</div>
+        <div class="note red" style="margin-top:14px"><b>這一關的規矩（Skill 裡寫死的）</b>：只用公開資料和你自己的帳號；不登入別人的帳號、不繞過付費牆；不大量抓取網頁；不讀對方的程式碼、不記錄它的網路連線；先看服務條款，有的產品禁止用帳號來做競品；截圖只拿來對照版面，不會放進你的 App。</div>
+      </div>
+      <div>
+        <h3 style="margin-top:0">它會做的九個步驟</h3>
+        <div class="tbl"><table>
+          <tr><th style="width:36px"></th><th style="width:120px">步驟</th><th>做什麼</th></tr>
+          <tr><td>1</td><td>定範圍</td><td>問上面那三件事。</td></tr>
+          <tr><td>2</td><td>列來源</td><td>說明頁、價格頁、更新紀錄、商店介紹、公開影片，每一項附網址。</td></tr>
+          <tr><td>3</td><td>畫面清單</td><td>一個畫面一列，編號 S01、S02…，記下用途和各種狀態（空的、載入中、出錯）。</td></tr>
+          <tr><td>4</td><td>使用流程</td><td>編號 F01、F02…，寫出一個目標會經過哪些畫面、要點幾下。</td></tr>
+          <tr><td>5</td><td>元件</td><td>重複出現的按鈕、輸入框、視窗，之後設計那一關會用。</td></tr>
+          <tr><td>6</td><td>資料模型</td><td>推測它存了哪些資料，每一項寫根據和把握程度，猜的要標明。</td></tr>
+          <tr><td>7</td><td>功能清單</td><td>做成表格檔，每項標「必做、應該做、可以做」。</td></tr>
+          <tr><td>8</td><td>不能照做的</td><td>有授權的內容、對方的使用者和資料、合作關係、需要執照的業務。</td></tr>
+          <tr><td>9</td><td>估大小</td><td>S 一個週末、M 幾週、L 一季、XL 請重新縮小範圍。</td></tr>
+        </table></div>
+        <div class="tbl" style="margin-top:14px"><table>
+          <tr><th style="width:190px">做完會多出這些檔案</th><th>內容</th></tr>
+          <tr><td><code>replica/recon.md</code></td><td>拆解地圖：來源、畫面、流程、元件、資料模型、範圍。</td></tr>
+          <tr><td><code>replica/features.csv</code></td><td>功能清單，用 Excel 可以打開，之後每做完一項就打勾。</td></tr>
+          <tr><td><code>replica/screens/</code></td><td>參考用的截圖，只拿來對照，不會放進成品。</td></tr>
+        </table></div>
+        <p style="font-size:.93rem;color:var(--muted);margin:8px 0 0">最後它會給五行摘要：核心流程、畫面和流程的數量、最難的三件事、不做的範圍，以及下一關 <code>/replica-architect</code>。</p>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:14px">
+      <div><h3 style="margin-top:0">學生做完這一關，用這段請它自己檢查</h3><div class="prompt">請檢查你剛才寫的拆解地圖，逐項回答：
+1. 來源表的每一列都有網址嗎？有沒有任何內容是你憑印象寫的？有的話標出來。
+2. 每個畫面都有記錄「沒有資料時」和「出錯時」長什麼樣子嗎？缺的補上或標示「沒看到」。
+3. 資料模型裡哪些是有根據的、哪些是猜的？猜的請標「猜測」。
+4. 功能清單裡，必做的有幾項？如果超過 8 項，幫我再砍，只留記錄一餐一定要有的。
+5. 有沒有列出「不能照做」的部分（例如對方的食物資料庫、圖片、品牌）？</div></div>
+      <div><div class="note teal"><b>帶課時可以問學生的三個問題</b>：① 打開 <code>features.csv</code>，必做的有幾項？哪幾項可以先不做？② 地圖裡「不能照做」列了什麼？這就是為什麼要取自己的名字、用自己的內容。③ 它估的大小是 S、M 還是 L？如果是 L 以上，範圍要怎麼縮？</div>
+        <div class="note" style="margin-top:14px"><b>衛教情境要多看一件事</b>：飲食、血糖這類 App 的價值常常在它的資料庫和專業內容，這些正好是「不能照做」的部分。食物營養資料請用有公開授權的來源，並在 App 裡標示出處。</div>
+        <p style="font-size:.93rem;color:var(--muted);margin:12px 0 0">步驟與規矩整理自講師電腦上安裝的 <code>replica-recon</code>（2026/11/29 安裝），是用自己的話改寫的摘要，不是原文。這一關沒有在課堂環境實際跑過，兩段提示語也沒有實測。</p></div>
+    </div></div>
   <div class="grid2" style="margin-top:18px">
     <div class="card" style="background:var(--amber-50)"><div class="pill a">第二個示範：影片推薦一個遊戲</div><h3 style="margin:8px 0 6px">「這個遊戲很推薦親子一起玩」，但沒寫是哪一個</h3><p style="margin:0 0 10px">講師看到一支短影片，介紹一個「每個決定都會影響人生結果」的遊戲，說明文字只有心得，沒有遊戲名稱和連結。這種情況一樣把連結丟給 AI：先請它找出是哪個遊戲、玩法是什麼，再請它幫你規劃一個自己主題的版本。</p><p style="margin:0;font-size:.93rem;color:var(--muted)">2026/11/30 實測：一般的網頁讀取工具讀不到這支影片；改用「能操作瀏覽器」的 AI（例如 Chrome 裡的 Claude）打開，就讀得到完整的說明文字。但名稱不在文字裡，還要靠影片畫面或留言才找得到，所以提示語請它列候選、說依據。</p></div>
     <div><h3 style="margin-top:0">找出遊戲，再做一個衛教版</h3><div class="prompt">這支影片在推薦一個遊戲，但說明文字沒有寫遊戲名稱。請幫我：
