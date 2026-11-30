@@ -1309,6 +1309,45 @@ description: 把使用者給的檔案、圖片、文字或網址收進「第二�
 4. 裝好後列出多了哪些 skill、各自做什麼、怎麼叫出來。</div>
     </div>
   </div>
+
+  <div class="card" style="margin-top:18px"><div class="pill o">帶學生做</div><h3 style="margin:8px 0 6px">製作 App 的那一組 Skill：11 個各做什麼、照什麼順序叫出來</h3>
+    <p style="margin:0 0 12px">講師做食刻記用的是一組分工的 Skill，一共 11 個。裝好之後，在 AI Agent 裡輸入斜線加名稱（例如 <code>/replica-recon</code>），或直接說右欄那句話，它就會做那一關，並在專案資料夾留下一份文件給下一關用。上課時照表格由上往下帶，每一關都先看產出再往下。</p>
+    <p class="swipehint">← 表格可以左右滑動 →</p>
+    <div class="tbl"><table>
+      <tr><th style="width:44px">關</th><th style="width:170px">Skill</th><th>做什麼</th><th style="width:210px">可以這樣說</th><th style="width:74px">課堂</th></tr>
+      <tr><td>1</td><td><code>replica-recon</code></td><td><b>拆解</b>：列出參考對象的畫面、流程、功能清單，寫成一份地圖。</td><td>「我想做自己版本的飲食紀錄 App，先幫我拆解」</td><td>必做</td></tr>
+      <tr><td>2</td><td><code>replica-architect</code></td><td><b>規劃</b>：決定技術、資料怎麼存、先做哪一條流程。</td><td>「規劃一下，越簡單越好，資料只存手機」</td><td>必做</td></tr>
+      <tr><td>3</td><td><code>replica-design</code></td><td><b>設計</b>：顏色、字級、元件樣式，用原創素材，附對比檢查。</td><td>「幫我定設計，字要大、給長者用」</td><td>必做</td></tr>
+      <tr><td>4</td><td><code>replica-build</code></td><td><b>製作</b>：先做主要流程，再一個畫面一個畫面完成，程式碼全部重寫。</td><td>「開始做，先做記錄一餐的流程」</td><td>必做</td></tr>
+      <tr><td>5</td><td><code>replica-test</code></td><td><b>測試</b>：產生測試清單，逐項點過，回報並修問題。</td><td>「幫我測試，找出問題」</td><td>必做</td></tr>
+      <tr><td>6</td><td><code>replica-entrepreneur</code></td><td><b>找亮點</b>：讀公開的使用者評論，整理大家最不滿的地方，變成改進清單。</td><td>「這類 App 大家最討厭什麼？我怎麼做得更好」</td><td>示範</td></tr>
+      <tr><td>7</td><td><code>replica-brand</code></td><td><b>取名改版</b>：新名稱、配色，並掃描程式裡有沒有殘留參考對象的東西。</td><td>「幫我取名字，檢查有沒有殘留」</td><td>必做</td></tr>
+      <tr><td>8</td><td><code>replica-diff</code></td><td><b>比對</b>：對照功能清單，算出完成度和還缺什麼。</td><td>「還缺什麼沒做」</td><td>課後</td></tr>
+      <tr><td>9</td><td><code>replica-backend</code></td><td><b>後端</b>：登入、資料庫、付款、寄信。</td><td>要登入或收費才需要</td><td>不做</td></tr>
+      <tr><td>10</td><td><code>replica-launch</code></td><td><b>上線文案</b>：介紹頁、定價、商店上架說明。</td><td>要上架商店才需要</td><td>不做</td></tr>
+      <tr><td>11</td><td><code>replica-deploy</code></td><td><b>部署</b>：上線前檢查、網域、正式環境。</td><td>課堂改用 <a href="#ship">T4</a> 放到 GitHub Pages</td><td>不做</td></tr>
+    </table></div>
+    <div class="grid2" style="margin-top:14px">
+      <div><div class="note teal"><b>課堂路線（單頁、資料存手機、不用登入）</b>：1 拆解 → 2 規劃 → 3 設計 → 4 製作 → 5 測試 → 7 取名改版，第 6 關講師示範一次。後端、上線文案、部署三關是給要登入、收費、上架的 App 用的，今天不做。每一關大約 5 到 15 分鐘，全部跑完超過一堂課，課堂上帶到第 4 關看到能動的畫面就好。</div>
+        <div class="note" style="margin-top:14px"><b>這組 Skill 怎麼取得</b>：它是別人的作品，講義不提供下載。請照這一頁最上面的做法，把介紹它的影片連結交給 AI，找到原始來源後自己安裝，並先看過授權。裝在專案資料夾裡就好。</div>
+        <div class="note red" style="margin-top:14px"><b>帶學生時一定要講的</b>：這組 Skill 的規則是「學功能和操作方式，不拿別人的東西」。參考對象的程式碼、圖示、插圖、文案、名稱、商標都不能用，所以第 7 關的取名改版不能跳過。要給病人用的 App，內容和數值還要經過科室審核。</div></div>
+      <div><h3 style="margin-top:0">沒有這組 Skill，也可以照同樣的順序做</h3><div class="prompt">我要做一個自己的 App，請照下面的順序一關一關做，每一關做完先停下來讓我看，我說「下一關」再繼續。
+
+我想做的：（例如：給糖尿病病人用的飲食與醣份紀錄網頁，資料只存手機，不用登入）
+參考的對象：（例如：市面上常見的飲食紀錄 App，只參考功能與流程）
+
+第 1 關 拆解：列出參考對象有哪些畫面、使用流程、功能清單，標出哪些是我這一版一定要有的、哪些先不做。
+第 2 關 規劃：用最簡單的技術做（單一網頁、資料存在瀏覽器），說明資料怎麼存、先做哪一條主要流程。
+第 3 關 設計：定出顏色、字級、按鈕樣式，全部用原創的，不沿用參考對象的圖示、插圖和字體。
+第 4 關 製作：先做主要流程能走完的最小版本，再一個畫面一個畫面補齊。程式碼全部重新寫。
+第 5 關 測試：列出測試清單，逐項走一遍，回報問題並修好。
+第 6 關 找亮點：整理這類 App 的使用者最常抱怨的三件事，建議我這一版怎麼做得更好。
+第 7 關 取名：給我三個名稱和配色的選擇，並檢查程式裡有沒有留下參考對象的名稱或文字。
+
+全程遵守：不複製任何現成 App 的程式、圖片、圖示、文案和名稱；不做診斷、不計算藥物劑量；營養數值標明來源，查不到的不要編。</div>
+        <p style="font-size:.93rem;color:var(--muted);margin:8px 0 0">對話介面和 Agent 都能用這一段。有裝 Skill 的差別是每一關的做法更固定、會留下文件，下一關接得比較穩。</p></div>
+    </div>
+    <p style="font-size:.93rem;color:var(--muted);margin:12px 0 0">各個 Skill 的用途整理自講師電腦上安裝的版本（2026/11/29 安裝）；這張表和提示語沒有在課堂環境從頭跑過一次。</p></div>
   <div class="grid2" style="margin-top:18px">
     <div class="card" style="background:var(--amber-50)"><div class="pill a">第二個示範：影片推薦一個遊戲</div><h3 style="margin:8px 0 6px">「這個遊戲很推薦親子一起玩」，但沒寫是哪一個</h3><p style="margin:0 0 10px">講師看到一支短影片，介紹一個「每個決定都會影響人生結果」的遊戲，說明文字只有心得，沒有遊戲名稱和連結。這種情況一樣把連結丟給 AI：先請它找出是哪個遊戲、玩法是什麼，再請它幫你規劃一個自己主題的版本。</p><p style="margin:0;font-size:.93rem;color:var(--muted)">2026/11/30 實測：一般的網頁讀取工具讀不到這支影片；改用「能操作瀏覽器」的 AI（例如 Chrome 裡的 Claude）打開，就讀得到完整的說明文字。但名稱不在文字裡，還要靠影片畫面或留言才找得到，所以提示語請它列候選、說依據。</p></div>
     <div><h3 style="margin-top:0">找出遊戲，再做一個衛教版</h3><div class="prompt">這支影片在推薦一個遊戲，但說明文字沒有寫遊戲名稱。請幫我：
